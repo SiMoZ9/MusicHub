@@ -40,6 +40,14 @@ public class Prenotazione {
         return lezione;
     }
 
+    public void setStatoPrenotazione(StatoPrenotazione statoPrenotazione) {
+        this.statoPrenotazione = statoPrenotazione;
+    }
+
+    public void setPrenotazioneID(Integer id) {
+        this.prenotazioneID = prenotazioneID;
+    }
+
     public void conferma() {
         if (statoPrenotazione != StatoPrenotazione.IN_ATTESA) {
             throw new IllegalStateException("No");

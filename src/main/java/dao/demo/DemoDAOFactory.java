@@ -16,7 +16,7 @@ public class DemoDAOFactory extends FactoryDAO  {
 
     @Override
     public PrenotazioniDAO creaPrenotazioniDAO() {
-        return null;
+        return new DemoPrenotazioniDAO();
     }
 
     @Override

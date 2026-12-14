@@ -14,6 +14,7 @@ public class Lezione {
     private LocalDate giorno;
     private List<LocalTime> orariDisponibili;
     private Double costo;
+    private Insegnante insegnante;
     private Strumenti strumento;
     private Generi genere;
 
@@ -40,6 +41,8 @@ public class Lezione {
     public Double getCosto() {
         return costo;
     }
+
+    public Insegnante getInsegnante() { return insegnante; }
 
     public Strumenti getStrumento() {
         return strumento;
