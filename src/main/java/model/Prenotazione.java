@@ -12,12 +12,12 @@ public class Prenotazione {
     private Integer lezioneID;
 
 
-    public Prenotazione(StatoPrenotazione statoPrenotazione, LocalDate dataPrenotazione, Integer prenotazioneID, Lezione lezioneID, Studente studente) {
+    public Prenotazione(StatoPrenotazione statoPrenotazione, LocalDate dataPrenotazione, Integer prenotazioneID, Lezione lezione, Studente studente) {
         this.statoPrenotazione = statoPrenotazione;
         this.dataPrenotazione = dataPrenotazione;
         this.prenotazioneID = prenotazioneID;
         this.userID = studente.getUserID();
-        this.lezioneID = lezione.getID();
+        this.lezioneID = lezione.getLezioneID();
     }
 
     public StatoPrenotazione getStatoPrenotazione() {
@@ -36,4 +36,22 @@ public class Prenotazione {
         return userID;
     }
 
+    public Integer getLezioneID() {
+        return lezioneID;
+    }
+
+    public void conferma() {
+        if (statoPrenotazione != StatoPrenotazione.IN_ATTESA) {
+            throw new IllegalStateException("No");
+        }
+        this.statoPrenotazione = StatoPrenotazione.CONFERMATA;
+    }
+
+    public void rifiuta() {
+        if (statoPrenotazione != StatoPrenotazione.IN_ATTESA) {
+            throw new IllegalStateException("");
+        }
+        this.statoPrenotazione = StatoPrenotazione.ANNULLATA;
+
+    }
 }

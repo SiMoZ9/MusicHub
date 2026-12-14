@@ -1,4 +1,19 @@
 package model;
 
-public class Insegnante {
+import enumerator.Generi;
+import enumerator.Strumenti;
+
+import java.util.List;
+
+public class Insegnante extends Utente {
+    private List<Lezione> lezioniCreate;
+
+    public Insegnante(String userName, String nome, String cognome, List<Strumenti> strumenti, List<Generi> generi, List<Lezione> lezioniCreate) {
+        super(userName, nome, cognome, strumenti, generi);
+        this.lezioniCreate = lezioniCreate;
+    }
+
+    public List<Lezione> getLezioniCreate() {
+        return lezioniCreate;
+    }
 }
