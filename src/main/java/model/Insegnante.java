@@ -16,4 +16,8 @@ public class Insegnante extends Utente {
     public List<Lezione> getLezioniCreate() {
         return lezioniCreate;
     }
+
+    public void aggiungiLezione(Lezione lezione) {
+        lezioniCreate.add(lezione);
+    }
 }

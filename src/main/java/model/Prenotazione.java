@@ -8,16 +8,16 @@ public class Prenotazione {
     private StatoPrenotazione statoPrenotazione;
     private LocalDate dataPrenotazione;
     private Integer prenotazioneID;
-    private Integer userID;
-    private Integer lezioneID;
+    private Studente studente;
+    private Lezione lezione;
 
 
     public Prenotazione(StatoPrenotazione statoPrenotazione, LocalDate dataPrenotazione, Integer prenotazioneID, Lezione lezione, Studente studente) {
         this.statoPrenotazione = statoPrenotazione;
         this.dataPrenotazione = dataPrenotazione;
         this.prenotazioneID = prenotazioneID;
-        this.userID = studente.getUserID();
-        this.lezioneID = lezione.getLezioneID();
+        this.studente = studente;
+        this.lezione = lezione;
     }
 
     public StatoPrenotazione getStatoPrenotazione() {
@@ -32,12 +32,12 @@ public class Prenotazione {
         return prenotazioneID;
     }
 
-    public Integer getUserID() {
-        return userID;
+    public Studente getStudente() {
+        return studente;
     }
 
-    public Integer getLezioneID() {
-        return lezioneID;
+    public Lezione getLezione() {
+        return lezione;
     }
 
     public void conferma() {

@@ -10,9 +10,9 @@ public abstract class Utente {
     private String nome;
     private String cognome;
     private String passwordHash;
+    protected Integer userID;
     private List<Strumenti> strumenti;
     private List<Generi> generi;
-    private Integer userID;
 
     public Utente(String userName, String nome, String cognome, List<Strumenti> strumenti, List<Generi> generi) {
         this.userName = userName;

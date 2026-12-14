@@ -6,7 +6,7 @@ import java.util.List;
 
 public class Lezione {
     private Integer lezioneID;
-    private LocalTime durata;
+    private Integer durata;
     private LocalDate giorno;
     private List<LocalTime> orariDisponibili;
     private Double costo;
@@ -15,7 +15,7 @@ public class Lezione {
         return lezioneID;
     }
 
-    public LocalTime getDurata() {
+    public Integer getDurata() {
         return durata;
     }
 
