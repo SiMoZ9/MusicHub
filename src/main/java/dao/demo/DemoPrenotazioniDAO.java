@@ -5,15 +5,11 @@ import model.Prenotazione;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-
 
 public class DemoPrenotazioniDAO implements PrenotazioniDAO {
 
-    List<Prenotazione> prenotazioni = new ArrayList<>();
-    Random rand = new Random(Integer.MAX_VALUE);
-
-    Integer id = rand.nextInt();
+    private static final List<Prenotazione> prenotazioni = new ArrayList<>();
+    private static Integer counterID = 1;
 
     @Override
     public List<Prenotazione> cercaPrenotazioni(Integer userID) {
@@ -35,7 +31,7 @@ public class DemoPrenotazioniDAO implements PrenotazioniDAO {
     @Override
     public void salvaPrenotazione(Prenotazione prenotazione) {
         if (prenotazione.getPrenotazioneID() == null) {
-            prenotazione.setPrenotazioneID(id);
+            prenotazione.setPrenotazioneID(counterID++);
             prenotazioni.add(prenotazione);
         }
     }

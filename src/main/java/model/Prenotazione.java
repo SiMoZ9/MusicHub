@@ -8,8 +8,8 @@ public class Prenotazione {
     private StatoPrenotazione statoPrenotazione;
     private LocalDate dataPrenotazione;
     private Integer prenotazioneID;
-    private Studente studente;
-    private Lezione lezione;
+    private final Studente studente;
+    private final Lezione lezione;
 
 
     public Prenotazione(StatoPrenotazione statoPrenotazione, LocalDate dataPrenotazione, Integer prenotazioneID, Lezione lezione, Studente studente) {
@@ -45,7 +45,7 @@ public class Prenotazione {
     }
 
     public void setPrenotazioneID(Integer id) {
-        this.prenotazioneID = prenotazioneID;
+        this.prenotazioneID = id;
     }
 
     public void conferma() {
