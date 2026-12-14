@@ -1,9 +1,14 @@
 import controller.PrenotaLezioniController;
+import dao.CreatorDAO;
+import dao.FactoryDAO;
+import dao.demo.DemoDAOFactory;
+import enumerator.ModalitaPrersistenza;
 
 public class Main {
     static void main(String[] args) {
-        PrenotaLezioniController controller = new PrenotaLezioniController();
+        ModalitaPrersistenza per = ModalitaPrersistenza.DEMO;
 
-        controller.getLezioni();
+
+        FactoryDAO f = CreatorDAO.creaFactory(per);
     }
 }

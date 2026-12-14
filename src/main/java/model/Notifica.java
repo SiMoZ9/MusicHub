@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class Notifica {
     private Integer notificaID;
-    private Utente destinatario;
+    private final Utente destinatario;
     private String messaggio;
     private LocalDate data;
 
