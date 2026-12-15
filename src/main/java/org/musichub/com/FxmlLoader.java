@@ -14,10 +14,10 @@ public class FxmlLoader extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         Stage stage;
-        FXMLLoader fxmlLoader = new FXMLLoader(FxmlLoader.class.getResource("views1/sceltaModalita-org.musichub.com.view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
+        FXMLLoader fxmlLoader = new FXMLLoader(FxmlLoader.class.getResource("/fxml/HomepageStudent.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 600, 400);
         stage = primaryStage;
-        stage.setTitle("SkatingPlan");
+        stage.setTitle("MusicHub");
         stage.setResizable(false);
         stage.setScene(scene);
         setStage(stage);
@@ -37,7 +37,7 @@ public class FxmlLoader extends Application {
 
         try {
             Parent root = loader.load();
-            Scene scene = new Scene(root, 1280, 720);
+            Scene scene = new Scene(root, 600, 400);
             currentStage.setScene(scene);
             return loader;
         }catch (Exception e) {

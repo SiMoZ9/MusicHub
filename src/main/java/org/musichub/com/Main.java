@@ -1,14 +1,17 @@
 package org.musichub.com;
 
-import org.musichub.com.dao.CreatorDAO;
-import org.musichub.com.dao.FactoryDAO;
-import org.musichub.com.enumerator.ModalitaPrersistenza;
+import javafx.application.Application;
 
-public class Main {
-    static void main(String[] args) {
-        ModalitaPrersistenza per = ModalitaPrersistenza.DEMO;
+import javafx.stage.Stage;
 
+public class Main extends Application {
+    @Override
+    public void start(Stage stage) throws Exception {
+        FxmlLoader fxmlLoader = new FxmlLoader();
+        fxmlLoader.start(stage);
+    }
 
-        FactoryDAO f = CreatorDAO.creaFactory(per);
+    public static void main(String[] args) {
+        launch();
     }
 }
