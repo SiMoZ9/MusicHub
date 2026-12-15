@@ -2,10 +2,8 @@ package org.musichub.com.controller;
 
 import org.musichub.com.bean.FiltriBean;
 import org.musichub.com.bean.LezioneBean;
-import org.musichub.com.dao.CreatorDAO;
-import org.musichub.com.dao.FactoryDAO;
+
 import org.musichub.com.dao.LezioniDAO;
-import org.musichub.com.enumerator.ModalitaPrersistenza;
 import org.musichub.com.model.Lezione;
 import org.musichub.com.utils.FactoryConfig;
 

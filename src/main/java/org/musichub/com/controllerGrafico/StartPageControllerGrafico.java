@@ -5,8 +5,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.musichub.com.FxmlLoader;
 import org.musichub.com.dao.CreatorDAO;
-import org.musichub.com.dao.FactoryDAO;
-import org.musichub.com.dao.LezioniDAO;
 import org.musichub.com.enumerator.ModalitaGUI;
 import org.musichub.com.enumerator.ModalitaPrersistenza;
 import org.musichub.com.utils.FactoryConfig;
