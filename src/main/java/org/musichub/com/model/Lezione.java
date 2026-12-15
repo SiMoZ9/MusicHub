@@ -48,6 +48,10 @@ public class Lezione {
         return costo;
     }
 
+    public String getNomeInsegnante() {
+        return insegnante.getNome();
+    }
+
     public Insegnante getInsegnante() {
         return insegnante;
     }

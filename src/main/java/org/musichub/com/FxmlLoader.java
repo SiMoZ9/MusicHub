@@ -14,7 +14,7 @@ public class FxmlLoader extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         Stage stage;
-        FXMLLoader fxmlLoader = new FXMLLoader(FxmlLoader.class.getResource("/fxml/HomepageStudent.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(FxmlLoader.class.getResource("/fxml/StartPage.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 600, 400);
         stage = primaryStage;
         stage.setTitle("MusicHub");

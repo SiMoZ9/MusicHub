@@ -7,6 +7,7 @@ import org.musichub.com.dao.FactoryDAO;
 import org.musichub.com.dao.LezioniDAO;
 import org.musichub.com.enumerator.ModalitaPrersistenza;
 import org.musichub.com.model.Lezione;
+import org.musichub.com.utils.FactoryConfig;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -16,22 +17,19 @@ public class PrenotaLezioniController {
     public PrenotaLezioniController() {}
 
     public List<LezioneBean> getLezioni(FiltriBean filtriBean) {
-        FactoryDAO factoryDAO = CreatorDAO.creaFactory(ModalitaPrersistenza.DEMO);
-        LezioniDAO lezioniDAO = factoryDAO.creaLezioniDAO();
+        LezioniDAO lezioniDAO = FactoryConfig.getDaoFactory().creaLezioniDAO();
         List<Lezione> lezioni = lezioniDAO.cercaLezione(filtriBean.getData(), filtriBean.getStrumento(), filtriBean.getGenere());
         List<LezioneBean> lezioneBeanList = new ArrayList<>();
 
         for (Lezione lezione: lezioni) {
             LezioneBean bean = new LezioneBean();
             bean.setId(lezione.getLezioneID());
-            bean.setNomeInsegnante(lezione.getInsegnante().getNome());
+            bean.setNomeInsegnante(lezione.getNomeInsegnante());
             bean.setData(lezione.getData());
             bean.setCosto(lezione.getCosto());
             bean.setOrariDisponibili(lezione.getOrariDisponibili());
             lezioneBeanList.add(bean);
         }
-
-        System.out.println(lezioneBeanList);
 
         return lezioneBeanList;
     }
