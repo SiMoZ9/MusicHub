@@ -74,12 +74,10 @@ public class PrenotaLezioneControllerGrafico {
                     RigaControllerGrafico rigaController = loader.getController();
                     rigaController.setDati(lezione);
 
-                    // 2. QUESTA RIGA MANCAVA: aggiunge fisicamente la riga alla VBox!
                     vboxLezioniDisponibili.getChildren().add(riga);
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
         }
     }
 
