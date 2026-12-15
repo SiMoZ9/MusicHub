@@ -1,0 +1,27 @@
+.login-bg {
+    -fx-background-image: url('../assets/login.jpg');
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: 350px 500px;
+}
+
+.icon-menu-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.icon-menu-button > .label {
+    -fx-padding: 0;
+}
+
+.icon-menu-button > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.icon-menu-button > .arrow-button > .arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
