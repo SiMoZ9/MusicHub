@@ -10,7 +10,11 @@ public class FiltriBean {
     private Strumenti strumento;
     private Generi genere;
 
-    public FiltriBean() {}
+    public FiltriBean(LocalDate data, Strumenti strumento, Generi genere) {
+        this.data = data;
+        this.strumento = strumento;
+        this.genere = genere;
+    }
 
     public LocalDate getData() {
         return data;

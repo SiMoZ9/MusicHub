@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.musichub.com.controllerGrafico.PrenotaLezioneControllerGrafico">
+   <top>
+      <AnchorPane prefHeight="65.0" prefWidth="600.0" style="-fx-background-color: #7d1b24;" BorderPane.alignment="CENTER">
+         <children>
+            <Button layoutX="15.0" layoutY="13.0" mnemonicParsing="false" onAction="#onTornaAllaHomeClick" style="-fx-background-color: transparent;">
+               <graphic>
+                  <FontAwesomeIconView fill="WHITE" glyphName="LONG_ARROW_LEFT" size="30" wrappingWidth="17.126903533935547" />
+               </graphic>
+            </Button>
+            <Text fill="WHITE" layoutX="73.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Prenota Lezione">
+               <font>
+                  <Font name="FiraCode Nerd Font Reg" size="30.0" />
+               </font>
+            </Text>
+         </children>
+      </AnchorPane>
+   </top>
+   <center>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Text layoutX="150.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Cerca Lezione" textAlignment="CENTER">
+               <font>
+                  <Font size="50.0" />
+               </font>
+            </Text>
+            <DatePicker layoutX="153.0" layoutY="97.0" prefHeight="26.0" prefWidth="141.0" promptText="Scegli una data" />
+            <Button layoutX="211.0" layoutY="207.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="181.0" style="-fx-background-color: #7d1b24;" text="Cerca lezione" textFill="WHITE" />
+            <ComboBox fx:id="strumentoComboBox" layoutX="304.0" layoutY="97.0" prefWidth="150.0" promptText="Scegli strumento" style="-fx-background-color: #7d1b24;" />
+            <ComboBox fx:id="genereComboBox" layoutX="227.0" layoutY="141.0" prefWidth="150.0" promptText="Scegli genere" style="-fx-background-color: #7d1b24;" />
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>

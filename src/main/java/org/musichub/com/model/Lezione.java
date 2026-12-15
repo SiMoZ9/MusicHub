@@ -11,12 +11,22 @@ public class Lezione {
     private Integer lezioneID;
     private LocalDate data;
     private Integer durata;
-    private LocalDate giorno;
     private List<LocalTime> orariDisponibili;
     private Double costo;
     private Insegnante insegnante;
     private Strumenti strumento;
     private Generi genere;
+
+    public Lezione(Integer lezioneID, LocalDate data, Integer durata, List<LocalTime> orariDisponibili, Double costo, Insegnante insegnante, Strumenti strumento, Generi genere) {
+        this.lezioneID = lezioneID;
+        this.data = data;
+        this.durata = durata;
+        this.orariDisponibili = orariDisponibili;
+        this.costo = costo;
+        this.insegnante = insegnante;
+        this.strumento = strumento;
+        this.genere = genere;
+    }
 
     public Integer getLezioneID() {
         return lezioneID;
@@ -30,10 +40,6 @@ public class Lezione {
         return durata;
     }
 
-    public LocalDate getGiorno() {
-        return giorno;
-    }
-
     public List<LocalTime> getOrariDisponibili() {
         return orariDisponibili;
     }
@@ -42,14 +48,15 @@ public class Lezione {
         return costo;
     }
 
-    public Insegnante getInsegnante() { return insegnante; }
+    public Insegnante getInsegnante() {
+        return insegnante;
+    }
 
     public Strumenti getStrumento() {
         return strumento;
     }
 
-    public Generi getGeneri() {
+    public Generi getGenere() {
         return genere;
     }
-
 }

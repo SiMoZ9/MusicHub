@@ -1,31 +1,32 @@
 package org.musichub.com.bean;
 
-import org.musichub.com.enumerator.Generi;
 import org.musichub.com.enumerator.Strumenti;
-import org.musichub.com.model.Insegnante;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
 
 public class LezioneBean {
-    private Insegnante insegnante;
-    private Integer lezioneID;
+    private int id;
+    private String nomeInsegnante;
     private LocalDate data;
-    private Strumenti strumento;
-    private Generi genere;
+    private double costo;
+    private List<LocalTime> orariDisponibili;
 
-    public Insegnante getInsegnante() {
-        return insegnante;
-    }
+    public LezioneBean() {}
 
-    public void setInsegnante(Insegnante insegnante) {
-        this.insegnante = insegnante;
-    }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
-    public Integer getLezioneID() {
-        return lezioneID;
-    }
+    public String getNomeInsegnante() { return nomeInsegnante; }
+    public void setNomeInsegnante(String nomeInsegnante) { this.nomeInsegnante = nomeInsegnante; }
 
-    public void setLezioneID(Integer lezioneID) {
-        this.lezioneID = lezioneID;
-    }
+    public LocalDate getData() { return data; }
+    public void setData(LocalDate data) { this.data = data; }
+
+    public double getCosto() { return costo; }
+    public void setCosto(double costo) { this.costo = costo; }
+
+    public List<LocalTime> getOrariDisponibili() { return orariDisponibili; }
+    public void setOrariDisponibili(List<LocalTime> orariDisponibili) { this.orariDisponibili = orariDisponibili; }
 }
