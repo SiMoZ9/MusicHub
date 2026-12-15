@@ -12,9 +12,6 @@ import org.musichub.com.utils.ModalitaUI;
 
 
 public class StartPageControllerGrafico {
-    @FXML
-    private Button inizia;
-
 
     @FXML
     private RadioButton DEMO;
