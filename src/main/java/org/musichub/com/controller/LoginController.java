@@ -13,6 +13,9 @@ public class LoginController {
             throw new CredenzialiNonValide("Dati mancanti");
         }
         UserDAO userDAO = FactoryDAO.getInstance().creaUserDAO();
+        if (userDAO == null) {
+            throw new IllegalStateException("Non è possibile istanziale la dao");
+        }
         Utente utente = userDAO.login(loginBean.getUserName(), loginBean.getPassword());
         if (utente == null) {
             throw new CredenzialiNonValide("Username o password errati");
