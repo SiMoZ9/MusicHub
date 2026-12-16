@@ -19,6 +19,10 @@ public class DemoLezioniDAO implements LezioniDAO {
 
     private static final Insegnante insegnante1 = new Insegnante("Peppe", "A", "B", List.of(Strumenti.Chitarra), List.of(Generi.Metal));
 
+    private static final Insegnante insegnante2 = new Insegnante("Peppe", "B", "B", List.of(Strumenti.Chitarra), List.of(Generi.Metal));
+
+    private static final Insegnante insegnante3 = new Insegnante("Peppe", "C", "B", List.of(Strumenti.Chitarra), List.of(Generi.Metal));
+
     static {
         lezioni.add(new Lezione(
                 1,
@@ -27,6 +31,27 @@ public class DemoLezioniDAO implements LezioniDAO {
                 List.of(LocalTime.of(10, 0), LocalTime.of(15, 30)),
                 35.0,
                 insegnante1,
+                Strumenti.Chitarra,
+                Generi.Metal
+        ));
+
+        lezioni.add(new Lezione(
+                1,
+                LocalDate.of(2026, 12, 20),
+                20,
+                List.of(LocalTime.of(10, 0), LocalTime.of(15, 30)),
+                25.0,
+                insegnante2,
+                Strumenti.Chitarra,
+                Generi.Metal
+        ));
+        lezioni.add(new Lezione(
+                1,
+                LocalDate.of(2026, 12, 20),
+                30,
+                List.of(LocalTime.of(10, 0), LocalTime.of(15, 30)),
+                50.0,
+                insegnante2,
                 Strumenti.Chitarra,
                 Generi.Metal
         ));
