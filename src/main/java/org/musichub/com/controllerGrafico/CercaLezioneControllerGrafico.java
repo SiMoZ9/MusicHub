@@ -15,12 +15,12 @@ import org.musichub.com.controller.PrenotaLezioniController;
 import org.musichub.com.enumerator.Generi;
 import org.musichub.com.enumerator.Strumenti;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
 public class CercaLezioneControllerGrafico {
     public PrenotaLezioniController controller = new PrenotaLezioniController();
-    private LezioneBean lezioneSelezionata;
 
     @FXML
     public DatePicker data;
@@ -72,8 +72,8 @@ public class CercaLezioneControllerGrafico {
                     vboxLezioniDisponibili.getChildren().add(riga);
                 }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 

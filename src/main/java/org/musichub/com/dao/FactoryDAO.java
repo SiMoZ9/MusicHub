@@ -27,7 +27,6 @@ public abstract class FactoryDAO {
         }
     }
 
-    // 4. Punto di accesso globale usato da tutti i Controller Applicativi[span_22](start_span)[span_22](end_span)
     public static synchronized FactoryDAO getInstance() {
         if (instance == null) {
             throw new IllegalStateException("FactoryDAO non configurata! Selezionare prima la persistenza.");

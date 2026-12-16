@@ -50,14 +50,12 @@ public class RigaControllerGrafico {
 
     @FXML
     public void selezionaLezione() {
-        try {
-            if (lezioneSelezionata == null) {
-                System.out.println("ciao");;
-            }
-            controller.selezionaLezione(lezioneSelezionata);
-            FxmlLoader.setPage("/fxml/Prenotazione");
-        } catch (Exception e) {
-            e.printStackTrace();
+
+        if (lezioneSelezionata == null) {
+            throw new IllegalStateException("Nessuna lezione selezionata");
         }
+        controller.selezionaLezione(lezioneSelezionata);
+        FxmlLoader.setPage("/fxml/Prenotazione");
+
     }
 }

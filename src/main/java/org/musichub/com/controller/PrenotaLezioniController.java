@@ -16,7 +16,11 @@ public class PrenotaLezioniController {
     public PrenotaLezioniController() {}
 
     public List<LezioneBean> getLezioni(FiltriBean filtriBean) {
+
         LezioniDAO lezioniDAO = FactoryDAO.getInstance().creaLezioniDAO();
+        if (lezioniDAO == null) {
+            throw new NullPointerException("Non è possibile creare la dao");
+        }
         List<Lezione> lezioni = lezioniDAO.cercaLezione(
                 filtriBean.getData(),
                 filtriBean.getStrumento(),
