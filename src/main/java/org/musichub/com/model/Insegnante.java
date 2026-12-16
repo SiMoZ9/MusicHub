@@ -2,25 +2,38 @@ package org.musichub.com.model;
 
 import org.musichub.com.enumerator.Generi;
 import org.musichub.com.enumerator.Strumenti;
+import org.musichub.com.enumerator.TipoUtente;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Insegnante extends Utente {
     private final List<Lezione> lezioniCreate;
 
-    public Insegnante(String userName, String nome, String cognome, List<Strumenti> strumenti, List<Generi> generi) {
-        super(userName, nome, cognome, strumenti, generi);
-        this.lezioniCreate = new ArrayList<>();
+    // Costruttore per un nuovo insegnante (ancora senza lezioni)
+    public Insegnante(Integer userID, String userName, String nome, String cognome,
+                      String passwordHash, List<Strumenti> strumenti, List<Generi> generi) {
+        this(userID, userName, nome, cognome, passwordHash, strumenti, generi, null);
     }
 
-    public Insegnante(String userName, String nome, String cognome, List<Strumenti> strumenti, List<Generi> generi, List<Lezione> lezioniCreate) {
-        super(userName, nome, cognome, strumenti, generi);
-        this.lezioniCreate = (lezioniCreate != null) ? new ArrayList<>(lezioniCreate) : new ArrayList<>();
+    // Ordine dei parametri corretto: nome, cognome, passwordHash coerenti con Utente
+    public Insegnante(Integer userID, String userName, String nome, String cognome,
+                      String passwordHash, List<Strumenti> strumenti, List<Generi> generi,
+                      List<Lezione> lezioniCreate) {
+        super(userID, userName, nome, cognome, passwordHash, strumenti, generi);
+        this.lezioniCreate = (lezioniCreate != null)
+                ? new ArrayList<>(lezioniCreate)
+                : new ArrayList<>();
+    }
+
+    @Override
+    public TipoUtente getTipo() {
+        return TipoUtente.INSEGNANTE;
     }
 
     public List<Lezione> getLezioniCreate() {
-        return lezioniCreate;
+        return Collections.unmodifiableList(lezioniCreate);
     }
 
     public void aggiungiLezione(Lezione lezione) {

@@ -5,14 +5,12 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-
 <HBox fx:id="rigaRoot" alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="600.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.musichub.com.controllerGrafico.RigaControllerGrafico">
    <children>
       <Label fx:id="insegnante" prefWidth="120.0" />
       <Label fx:id="data" prefWidth="120.0" />
-      <Label fx:id="strumento" prefWidth="120.0" />
       <Label fx:id="costo" prefWidth="120.0" />
-      <Button mnemonicParsing="false" text="Seleziona">
+      <Button fx:id="prenotaLezione" mnemonicParsing="false" onAction="#selezionaLezione" text="Seleziona">
          <font>
             <Font size="10.0" />
          </font>

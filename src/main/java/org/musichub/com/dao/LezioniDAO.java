@@ -9,4 +9,5 @@ import java.util.List;
 
 public interface LezioniDAO {
     List<Lezione> cercaLezione(LocalDate data, Strumenti strumento, Generi genere);
+    Lezione cercaLezionePerId(Integer lezioneId);
 }

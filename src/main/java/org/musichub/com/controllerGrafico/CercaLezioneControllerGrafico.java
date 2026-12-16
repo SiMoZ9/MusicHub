@@ -18,7 +18,7 @@ import org.musichub.com.enumerator.Strumenti;
 import java.time.LocalDate;
 import java.util.List;
 
-public class PrenotaLezioneControllerGrafico {
+public class CercaLezioneControllerGrafico {
     public PrenotaLezioniController controller = new PrenotaLezioniController();
     private LezioneBean lezioneSelezionata;
 
@@ -50,7 +50,6 @@ public class PrenotaLezioneControllerGrafico {
 
     @FXML
     public void cercaLezioni() {
-        // 1. Svuota la VBox dai risultati di eventuali ricerche precedenti
         vboxLezioniDisponibili.getChildren().clear();
 
         try {
@@ -81,8 +80,5 @@ public class PrenotaLezioneControllerGrafico {
 
         return new FiltriBean(data, strumento, genere);
     }
-
-
-
 
 }

@@ -1,13 +1,8 @@
 package org.musichub.com.dao.demo;
 
-import org.musichub.com.dao.FactoryDAO;
-import org.musichub.com.dao.LezioniDAO;
-import org.musichub.com.dao.NotificheDAO;
-import org.musichub.com.dao.PrenotazioniDAO;
+import org.musichub.com.dao.*;
 
 public class DemoDAOFactory extends FactoryDAO  {
-    private final LezioniDAO lezioniDAO = new DemoLezioniDAO();
-
 
     @Override
     public LezioniDAO creaLezioniDAO() {
@@ -23,4 +18,7 @@ public class DemoDAOFactory extends FactoryDAO  {
     public NotificheDAO creaNotificheDAO() {
         return null;
     }
+
+    @Override
+    public UserDAO creaUserDAO() { return new DemoUserDAO(); }
 }

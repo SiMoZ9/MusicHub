@@ -12,6 +12,7 @@ public class LezioneBean {
     private LocalDate data;
     private double costo;
     private List<LocalTime> orariDisponibili;
+    private LocalTime orario;
 
     public LezioneBean() {}
 
@@ -29,4 +30,12 @@ public class LezioneBean {
 
     public List<LocalTime> getOrariDisponibili() { return orariDisponibili; }
     public void setOrariDisponibili(List<LocalTime> orariDisponibili) { this.orariDisponibili = orariDisponibili; }
+
+    public LocalTime getOrario() {
+        return orario;
+    }
+
+    public void setOrario(LocalTime orario) {
+        this.orario = orario;
+    }
 }

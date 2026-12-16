@@ -4,10 +4,9 @@ package org.musichub.com.controllerGrafico;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.musichub.com.FxmlLoader;
-import org.musichub.com.dao.CreatorDAO;
+import org.musichub.com.dao.FactoryDAO;
 import org.musichub.com.enumerator.ModalitaGUI;
 import org.musichub.com.enumerator.ModalitaPrersistenza;
-import org.musichub.com.utils.FactoryConfig;
 import org.musichub.com.utils.ModalitaUI;
 
 
@@ -61,15 +60,15 @@ public class StartPageControllerGrafico {
         ModalitaPrersistenza persistenzaScelta = (ModalitaPrersistenza) modalitaPersistenza.getSelectedToggle().getUserData();
         ModalitaGUI guiScelta = (ModalitaGUI) modalitaGUI.getSelectedToggle().getUserData();
 
-        FactoryConfig.impostaFactory(CreatorDAO.creaFactory(persistenzaScelta));
+        FactoryDAO.configura(persistenzaScelta);
+        System.out.println(FactoryDAO.getInstance());
 
-        System.out.println(FactoryConfig.getDaoFactory());
         if (guiScelta == ModalitaGUI.BiancoNero) {
             ModalitaUI.setModalita(ModalitaGUI.BiancoNero);
         } else {
             ModalitaUI.setModalita(ModalitaGUI.Colori);
         }
 
-        FxmlLoader.setPage("/fxml/HomepageStudent");
+        FxmlLoader.setPage("/fxml/Login");
     }
 }
