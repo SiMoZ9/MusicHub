@@ -18,9 +18,13 @@ public class PrenotaLezioniController {
 
     public List<LezioneBean> getLezioni(FiltriBean filtriBean) {
         LezioniDAO lezioniDAO = FactoryDAO.getInstance().creaLezioniDAO();
-        List<Lezione> lezioni = lezioniDAO.cercaLezione(
-                filtriBean.getData(), filtriBean.getStrumento(), filtriBean.getGenere()
-        );
+        if (lezioniDAO == null) {
+            throw new IllegalStateException("Non è possibile creare la dao");
+        }
+        List<Lezione> lezioni = lezioniDAO.cercaLezione(filtriBean.getData(), filtriBean.getStrumento(), filtriBean.getGenere());
+        if (lezioni == null) {
+            throw new IllegalStateException("Errore");
+        }
         List<LezioneBean> lezioneBeanList = new ArrayList<>();
 
         for (Lezione lezione : lezioni) {

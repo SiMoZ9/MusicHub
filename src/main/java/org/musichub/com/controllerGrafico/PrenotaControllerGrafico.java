@@ -24,13 +24,6 @@ public class PrenotaControllerGrafico {
         orari.getItems().setAll(controller.getOrari());
     }
 
-    public void setLezioneSelezionata(LezioneBean lezioneSelezionata) {
-        this.lezioneBean = lezioneSelezionata;
-
-        if (this.lezioneBean != null && this.lezioneBean.getOrariDisponibili() != null) {
-            orari.getItems().setAll(this.lezioneBean.getOrariDisponibili());
-        }
-    }
 
     @FXML
     private void VaiAlPAgamento() {
