@@ -18,6 +18,6 @@ public class HomePageControllerGrafico {
 
     @FXML
     public void onPrenotaLezioneClick() {
-        FxmlLoader.setPage("/fxml/PrenotaLezione");
+        FxmlLoader.setPage("/fxml/CercaLezione");
     }
 }

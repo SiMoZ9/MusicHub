@@ -77,6 +77,6 @@ public class PrenotaControllerGrafico {
 
     @FXML
     private void tornaIndietroClick() {
-        FxmlLoader.setPage("/fxml/PrenotaLezione");
+        FxmlLoader.setPage("/fxml/CercaLezione");
     }
 }
