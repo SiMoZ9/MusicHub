@@ -46,7 +46,12 @@ public class PrenotaLezioniController {
             return null;
         }
 
+
         LezioniDAO lezioniDAO = FactoryDAO.getInstance().creaLezioniDAO();
+        if (lezioniDAO == null) {
+            throw new NullPointerException("Non è possibile creare la dao");
+        }
+
         Lezione lezione = lezioniDAO.cercaLezionePerId(idLezioneCorrente);
 
         if (lezione == null) {
