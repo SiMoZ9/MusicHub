@@ -28,29 +28,36 @@ public class RigaControllerGrafico {
     private LezioneBean lezioneSelezionata;
 
     public void setDati(LezioneBean lezione) {
-
         this.lezioneSelezionata = lezione;
 
-        insegnante.setText(lezione.getNomeInsegnante());
-        data.setText(lezione.getData().toString());
-        costo.setText(lezione.getCosto() + " €");
+        if (lezione != null) {
+            if (lezione.getNomeInsegnante() != null) {
+                insegnante.setText(lezione.getNomeInsegnante());
+            }
+            if (lezione.getData() != null) {
+                data.setText(lezione.getData().toString());
+            }
+
+            if (lezione.getStrumento() != null) {
+                strumento.setText(lezione.getStrumento().toString());
+            }
+
+            if (lezione.getCosto() != null) {
+                costo.setText(lezione.getCosto() + " €");
+            }
+        }
     }
 
     @FXML
     public void selezionaLezione() {
-
         try {
-
             if (lezioneSelezionata == null) {
-                return;
+                System.out.println("ciao");;
             }
             controller.selezionaLezione(lezioneSelezionata);
-
             FxmlLoader.setPage("/fxml/Prenotazione");
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
-
-
 }

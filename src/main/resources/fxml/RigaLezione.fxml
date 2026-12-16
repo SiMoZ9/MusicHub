@@ -9,6 +9,7 @@
    <children>
       <Label fx:id="insegnante" prefWidth="120.0" />
       <Label fx:id="data" prefWidth="120.0" />
+      <Label fx:id="strumento" prefWidth="120.0" />
       <Label fx:id="costo" prefWidth="120.0" />
       <Button fx:id="prenotaLezione" mnemonicParsing="false" onAction="#selezionaLezione" text="Seleziona">
          <font>

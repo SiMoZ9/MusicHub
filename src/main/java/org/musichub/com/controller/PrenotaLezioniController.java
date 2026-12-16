@@ -6,35 +6,26 @@ import org.musichub.com.dao.FactoryDAO;
 import org.musichub.com.dao.LezioniDAO;
 import org.musichub.com.model.Lezione;
 
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PrenotaLezioniController {
+
     private static Integer idLezioneCorrente;
 
-    public PrenotaLezioniController() {
-    }
+    public PrenotaLezioniController() {}
 
     public List<LezioneBean> getLezioni(FiltriBean filtriBean) {
         LezioniDAO lezioniDAO = FactoryDAO.getInstance().creaLezioniDAO();
-        if (lezioniDAO == null) {
-            throw new IllegalStateException("Non è possibile creare la dao");
-        }
-        List<Lezione> lezioni = lezioniDAO.cercaLezione(filtriBean.getData(), filtriBean.getStrumento(), filtriBean.getGenere());
-        if (lezioni == null) {
-            throw new IllegalStateException("Errore");
-        }
-        List<LezioneBean> lezioneBeanList = new ArrayList<>();
+        List<Lezione> lezioni = lezioniDAO.cercaLezione(
+                filtriBean.getData(),
+                filtriBean.getStrumento(),
+                filtriBean.getGenere()
+        );
 
+        List<LezioneBean> lezioneBeanList = new ArrayList<>();
         for (Lezione lezione : lezioni) {
-            LezioneBean bean = new LezioneBean();
-            bean.setId(lezione.getLezioneID());
-            bean.setNomeInsegnante(lezione.getNomeInsegnante());
-            bean.setData(lezione.getData());
-            bean.setCosto(lezione.getCosto());
-            bean.setOrariDisponibili(lezione.getOrariDisponibili());
-            lezioneBeanList.add(bean);
+            lezioneBeanList.add(convertiInBean(lezione));
         }
 
         return lezioneBeanList;
@@ -46,17 +37,35 @@ public class PrenotaLezioniController {
         }
     }
 
-    public List<LocalTime> getOrari() {
-        // 3. Usa idLezioneCorrente al posto di lezioneBean
+    public LezioneBean getLezioneSelezionata() {
         if (idLezioneCorrente == null) {
-            return List.of();
+            return null;
         }
+
         LezioniDAO lezioniDAO = FactoryDAO.getInstance().creaLezioniDAO();
         Lezione lezione = lezioniDAO.cercaLezionePerId(idLezioneCorrente);
 
-        if (lezione != null && lezione.getOrariDisponibili() != null) {
-            return new ArrayList<>(lezione.getOrariDisponibili()); // Copia difensiva[span_0](start_span)[span_0](end_span)
+        if (lezione == null) {
+            return null;
         }
-        return List.of();
+
+        return convertiInBean(lezione);
+    }
+
+    private LezioneBean convertiInBean(Lezione lezione) {
+        LezioneBean bean = new LezioneBean();
+        bean.setId(lezione.getLezioneID());
+        bean.setNomeInsegnante(lezione.getNomeInsegnante());
+        bean.setData(lezione.getData());
+        bean.setCosto(lezione.getCosto());
+        bean.setStrumento(lezione.getStrumento());
+
+        if (lezione.getOrariDisponibili() != null) {
+            bean.setOrariDisponibili(new ArrayList<>(lezione.getOrariDisponibili()));
+        } else {
+            bean.setOrariDisponibili(new ArrayList<>());
+        }
+
+        return bean;
     }
 }

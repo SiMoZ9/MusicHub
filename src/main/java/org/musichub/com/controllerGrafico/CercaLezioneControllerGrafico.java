@@ -73,6 +73,7 @@ public class CercaLezioneControllerGrafico {
                 }
             }
         } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

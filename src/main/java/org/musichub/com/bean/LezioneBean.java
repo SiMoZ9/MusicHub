@@ -10,6 +10,7 @@ public class LezioneBean {
     private int id;
     private String nomeInsegnante;
     private LocalDate data;
+    private Strumenti strumento;
     private double costo;
     private List<LocalTime> orariDisponibili;
     private LocalTime orario;
@@ -25,7 +26,7 @@ public class LezioneBean {
     public LocalDate getData() { return data; }
     public void setData(LocalDate data) { this.data = data; }
 
-    public double getCosto() { return costo; }
+    public Double getCosto() { return costo; }
     public void setCosto(double costo) { this.costo = costo; }
 
     public List<LocalTime> getOrariDisponibili() { return orariDisponibili; }
@@ -37,5 +38,13 @@ public class LezioneBean {
 
     public void setOrario(LocalTime orario) {
         this.orario = orario;
+    }
+
+    public Strumenti getStrumento() {
+        return strumento;
+    }
+
+    public void setStrumento(Strumenti strumentoNuovo) {
+        strumento = strumentoNuovo;
     }
 }
