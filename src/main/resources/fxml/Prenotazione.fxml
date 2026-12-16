@@ -18,7 +18,7 @@
          <children>
             <AnchorPane prefHeight="65.0" prefWidth="600.0" style="-fx-background-color: #7d1b24;">
                <children>
-                  <Button layoutX="15.0" layoutY="13.0" mnemonicParsing="false" style="-fx-background-color: transparent;">
+                  <Button fx:id="tornaIndietro" layoutX="15.0" layoutY="13.0" mnemonicParsing="false" onAction="#tornaIndietroClick" style="-fx-background-color: transparent;">
                      <graphic>
                         <FontAwesomeIconView fill="WHITE" glyphName="LONG_ARROW_LEFT" size="30" wrappingWidth="17.126903533935547" />
                      </graphic>
@@ -36,7 +36,7 @@
    <center>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Text layoutX="131.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Prenota Lezione" textAlignment="CENTER">
+            <Text layoutX="203.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Riepilogo" textAlignment="CENTER">
                <font>
                   <Font size="50.0" />
                </font>

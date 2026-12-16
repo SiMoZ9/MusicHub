@@ -1,54 +1,3 @@
-/*
-package org.musichub.com.controllerGrafico;
-
-import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import org.musichub.com.bean.LezioneBean;
-import org.musichub.com.controller.PrenotaLezioniController;
-
-import java.time.LocalTime;
-
-public class PrenotaControllerGrafico {
-    @FXML
-    private ComboBox<LocalTime> orari;
-
-    @FXML
-    private Label insegnante;
-
-    @FXML
-    private Label data;
-
-    @FXML
-    private Label strumento;
-
-    @FXML
-    private Label costo;
-
-    @FXML
-    private Button pagamento;
-
-    private LezioneBean lezioneBean;
-    private final PrenotaLezioniController controller = new PrenotaLezioniController();
-
-
-    @FXML
-    private void initialize() {
-        orari.getItems().setAll(controller.getOrari());
-
-    }
-
-
-    @FXML
-    private void VaiAlPAgamento() {
-        LocalTime orarioScelto = orari.getValue();
-        if (orarioScelto == null) {
-            return;
-        }
-    }
-}
-*/
 package org.musichub.com.controllerGrafico;
 
 import javafx.fxml.FXML;
@@ -80,6 +29,9 @@ public class PrenotaControllerGrafico {
 
     @FXML
     private Button pagamento;
+
+    @FXML
+    private Button tornaIndietro;
 
     private final PrenotaLezioniController controller = new PrenotaLezioniController();
     private LezioneBean lezioneBean;
@@ -121,12 +73,10 @@ public class PrenotaControllerGrafico {
         if (lezioneBean == null || orarioScelto == null) {
             return;
         }
-        // Qui puoi passare alla schermata di pagamento
-        // FxmlLoader.setPage("/fxml/Pagamento");
     }
 
     @FXML
-    private void onTornaIndietroClick() {
-        FxmlLoader.setPage("/fxml/CercaLezione");
+    private void tornaIndietroClick() {
+        FxmlLoader.setPage("/fxml/PrenotaLezione");
     }
 }
