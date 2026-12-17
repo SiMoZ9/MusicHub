@@ -46,8 +46,4 @@ public class FxmlLoader extends Application {
         return loader;
     }
 
-    public static void main(String[] args) {
-        launch();
-    }
-
 }

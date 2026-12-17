@@ -3,6 +3,7 @@ package org.musichub.com.model;
 import org.musichub.com.enumerator.StatoPrenotazione;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class Prenotazione {
     private StatoPrenotazione statoPrenotazione;
@@ -10,6 +11,7 @@ public class Prenotazione {
     private Integer prenotazioneID;
     private final Studente studente;
     private final Lezione lezione;
+    private LocalTime orarioScelto;
 
 
     public Prenotazione(StatoPrenotazione statoPrenotazione, LocalDate dataPrenotazione, Integer prenotazioneID, Lezione lezione, Studente studente) {
@@ -18,6 +20,24 @@ public class Prenotazione {
         this.prenotazioneID = prenotazioneID;
         this.studente = studente;
         this.lezione = lezione;
+    }
+
+    public Prenotazione(Studente studente, Lezione lezione, LocalTime orarioScelto) {
+        this.studente = studente;
+        this.lezione = lezione;
+        this.orarioScelto = orarioScelto;
+    }
+
+    public void setDataPrenotazione(LocalDate dataPrenotazione) {
+        this.dataPrenotazione = dataPrenotazione;
+    }
+
+    public LocalTime getOrarioScelto() {
+        return orarioScelto;
+    }
+
+    public void setOrarioScelto(LocalTime orarioScelto) {
+        this.orarioScelto = orarioScelto;
     }
 
     public StatoPrenotazione getStatoPrenotazione() {

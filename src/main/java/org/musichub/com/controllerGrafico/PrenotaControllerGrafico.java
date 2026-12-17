@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import org.musichub.com.FxmlLoader;
 import org.musichub.com.bean.LezioneBean;
 import org.musichub.com.controller.PrenotaLezioniController;
+import org.musichub.com.eccezioni.SelezioneNonValida;
 
 import java.time.LocalTime;
 
@@ -70,9 +71,11 @@ public class PrenotaControllerGrafico {
     @FXML
     private void VaiAlPAgamento() {
         LocalTime orarioScelto = orari.getValue();
+        lezioneBean.setOrario(orarioScelto);
         if (lezioneBean == null || orarioScelto == null) {
-            return;
+            throw new SelezioneNonValida("Selezione non valida");
         }
+        FxmlLoader.setPage("/fxml/Pagamento");
     }
 
     @FXML

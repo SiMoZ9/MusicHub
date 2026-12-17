@@ -6,6 +6,7 @@ import org.musichub.com.dao.FactoryDAO;
 import org.musichub.com.dao.UserDAO;
 import org.musichub.com.eccezioni.CredenzialiNonValide;
 import org.musichub.com.model.Utente;
+import org.musichub.com.utils.GestoreSessione;
 
 public class LoginController {
     public UserBean auth(LoginBean loginBean) {
@@ -20,7 +21,11 @@ public class LoginController {
         if (utente == null) {
             throw new CredenzialiNonValide("Username o password errati");
         }
-        return new UserBean(utente.getUserName(), utente.getUserID(), utente.getTipo());
+        if (utente != null) {
+            GestoreSessione.getInstance().login(utente);
+            return new UserBean(utente.getUserName(), utente.getUserID(), utente.getTipo());
+        }
+        return null;
     }
 
 }

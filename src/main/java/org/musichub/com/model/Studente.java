@@ -11,13 +11,11 @@ import java.util.List;
 public class Studente extends Utente {
     private final List<Prenotazione> prenotazioniEffettuate;
 
-    // Costruttore per un nuovo studente (ancora senza prenotazioni)
     public Studente(Integer userID, String userName, String nome, String cognome,
                     String passwordHash, List<Strumenti> strumenti, List<Generi> generi) {
         this(userID, userName, nome, cognome, passwordHash, strumenti, generi, null);
     }
 
-    // Costruttore completo (es. ricostruzione da DAO con storico prenotazioni)
     public Studente(Integer userID, String userName, String nome, String cognome,
                     String passwordHash, List<Strumenti> strumenti, List<Generi> generi,
                     List<Prenotazione> prenotazioniEffettuate) {
@@ -36,7 +34,6 @@ public class Studente extends Utente {
         return Collections.unmodifiableList(prenotazioniEffettuate);
     }
 
-    // Ora public e protetto da null/duplicati
     public void aggiungiPrenotazione(Prenotazione prenotazione) {
         if (prenotazione != null && !prenotazioniEffettuate.contains(prenotazione)) {
             prenotazioniEffettuate.add(prenotazione);

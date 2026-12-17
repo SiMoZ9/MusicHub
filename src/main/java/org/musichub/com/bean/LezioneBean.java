@@ -7,7 +7,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 public class LezioneBean {
-    private int id;
+    private Integer id;
     private String nomeInsegnante;
     private LocalDate data;
     private Strumenti strumento;
@@ -17,7 +17,7 @@ public class LezioneBean {
 
     public LezioneBean() {}
 
-    public int getId() { return id; }
+    public Integer getId() { return id; }
     public void setId(int id) { this.id = id; }
 
     public String getNomeInsegnante() { return nomeInsegnante; }

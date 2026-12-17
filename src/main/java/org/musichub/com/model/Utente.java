@@ -17,7 +17,6 @@ public abstract class Utente {
     private final List<Strumenti> strumenti;
     private final List<Generi> generi;
 
-    // Costruttore protetto: solo le sottoclassi concrete possono invocarlo tramite super(...)
     protected Utente(Integer userID, String userName, String nome, String cognome,
                      String passwordHash, List<Strumenti> strumenti, List<Generi> generi) {
         this.userID = userID;
@@ -29,12 +28,10 @@ public abstract class Utente {
         this.generi = (generi != null) ? new ArrayList<>(generi) : new ArrayList<>();
     }
 
-    // Operazione astratta: elimina il campo ridondante "tipo" e abilita il polimorfismo
     public abstract TipoUtente getTipo();
 
     public Integer getUserID() { return userID; }
 
-    // Utile al DAO quando salva un nuovo utente e gli assegna l'ID generato
     public void setUserID(Integer userID) {
         if (this.userID == null) {
             this.userID = userID;

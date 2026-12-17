@@ -102,7 +102,7 @@
                               <Insets bottom="20.0" />
                            </VBox.margin>
                         </Text>
-                        <ComboBox fx:id="orari" editable="true" prefWidth="150.0" promptText="Orario">
+                        <ComboBox fx:id="orari" editable="false" prefWidth="150.0" promptText="Orario">
                            <VBox.margin>
                               <Insets bottom="10.0" />
                            </VBox.margin>
