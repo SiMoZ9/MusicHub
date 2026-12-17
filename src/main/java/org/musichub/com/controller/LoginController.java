@@ -25,6 +25,7 @@ public class LoginController {
             GestoreSessione.getInstance().login(utente);
             return new UserBean(utente.getUserName(), utente.getUserID(), utente.getTipo());
         }
+
         return null;
     }
 

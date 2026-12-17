@@ -20,17 +20,24 @@ import java.util.List;
 public class PrenotaLezioniController {
 
     private static Integer idLezioneCorrente;
+    private static LocalTime orarioCorrente;
 
     public PrenotaLezioniController() {}
 
-    // ==========================================================================
-    public List<LezioneBean> getLezioni(FiltriBean filtriBean) {
-
+    private LezioniDAO getLezioniDAO() {
         LezioniDAO lezioniDAO = FactoryDAO.getInstance().creaLezioniDAO();
         if (lezioniDAO == null) {
-            throw new NullPointerException("Non è possibile creare la dao");
+            throw new IllegalStateException("Impossibile creare la LezioniDAO.");
         }
-        List<Lezione> lezioni = lezioniDAO.cercaLezione(
+        return lezioniDAO;
+    }
+
+    public List<LezioneBean> getLezioni(FiltriBean filtriBean) {
+        if (filtriBean == null) {
+            return List.of();
+        }
+
+        List<Lezione> lezioni = getLezioniDAO().cercaLezione(
                 filtriBean.getData(),
                 filtriBean.getStrumento(),
                 filtriBean.getGenere()
@@ -38,16 +45,22 @@ public class PrenotaLezioniController {
 
         List<LezioneBean> lezioneBeanList = new ArrayList<>();
         for (Lezione lezione : lezioni) {
-            lezioneBeanList.add(convertiInBean(lezione));
+            if (lezione != null && lezione.haOrariDisponibili())
+                lezioneBeanList.add(convertiInBean(lezione));
         }
-
         return lezioneBeanList;
     }
 
     public void selezionaLezione(LezioneBean lezioneBean) {
         if (lezioneBean != null) {
             idLezioneCorrente = lezioneBean.getId();
+            orarioCorrente = lezioneBean.getOrario();
         }
+    }
+
+
+    public void selezionaOrario(LocalTime orario) {
+        orarioCorrente = orario;
     }
 
     public LezioneBean getLezioneSelezionata() {
@@ -55,71 +68,92 @@ public class PrenotaLezioniController {
             return null;
         }
 
-        LezioniDAO lezioniDAO = FactoryDAO.getInstance().creaLezioniDAO();
-        if (lezioniDAO == null) {
-            throw new NullPointerException("Non è possibile creare la dao");
-        }
-
-        Lezione lezione = lezioniDAO.cercaLezionePerId(idLezioneCorrente);
-
+        Lezione lezione = getLezioniDAO().cercaLezionePerId(idLezioneCorrente);
         if (lezione == null) {
             return null;
         }
 
-        return convertiInBean(lezione);
-    }
-    // ==========================================================================
-
-    private LezioneBean convertiInBean(Lezione lezione) {
-        LezioneBean bean = new LezioneBean();
-        bean.setId(lezione.getLezioneID());
-        bean.setNomeInsegnante(lezione.getNomeInsegnante());
-        bean.setData(lezione.getData());
-        bean.setCosto(lezione.getCosto());
-        bean.setStrumento(lezione.getStrumento());
-
-        if (lezione.getOrariDisponibili() != null) {
-            bean.setOrariDisponibili(new ArrayList<>(lezione.getOrariDisponibili()));
-        } else {
-            bean.setOrariDisponibili(new ArrayList<>());
-        }
-
+        LezioneBean bean = convertiInBean(lezione);
+        bean.setOrario(orarioCorrente); // conserva l'orario scelto fino alla schermata Pagamento
         return bean;
     }
 
-    // ==========================================================================
-
     public void eseguiPrenotazione(PagamentoBean pagamentoBean, LezioneBean lezioneBean) {
-        LezioniDAO lezioneDao = FactoryDAO.getInstance().creaLezioniDAO();
-        Lezione lezione = lezioneDao.cercaLezionePerId(idLezioneCorrente);
+        if (pagamentoBean == null) {
+            throw new IllegalArgumentException("Dati di pagamento mancanti");
+        }
+
+        if (idLezioneCorrente == null) {
+            throw new IllegalStateException("Nessuna lezione selezionata");
+        }
+
+        Lezione lezione = getLezioniDAO().cercaLezionePerId(idLezioneCorrente);
+        if (lezione == null) {
+            throw new IllegalStateException("Lezione non trovata.");
+        }
+
+        LocalTime orarioScelto = (lezioneBean != null && lezioneBean.getOrario() != null) ? lezioneBean.getOrario() : orarioCorrente;
+        if (orarioScelto == null) {
+            throw new IllegalArgumentException("Seleziona un orario prima di procedere al pagamento");
+        }
+
+
+        Studente studenteCorrente = GestoreSessione.getInstance().getStudente();
+        if (studenteCorrente == null) {
+            throw new IllegalStateException("Nessuno studente autenticato in sessione.");
+        }
 
         Pagamento nuovoPagamento = new Pagamento(LocalDate.now(), lezione.getCosto());
-        boolean pagamentoRiuscito = this.eseguiPagamento(nuovoPagamento, pagamentoBean);
-        if (!pagamentoRiuscito) {
+        if (!this.eseguiPagamento(nuovoPagamento, pagamentoBean)) {
             throw new IllegalStateException("Pagamento rifiutato. Riprova.");
         }
-        Studente studenteCorrente = GestoreSessione.getInstance().getStudente();
-        LocalTime orarioScelto = lezioneBean.getOrario();
 
-        this.salvaPrenotazione(studenteCorrente, lezione, orarioScelto, nuovoPagamento);
+        this.salvaPrenotazione(studenteCorrente, lezione, orarioScelto);
+        orarioCorrente = null;
     }
+
+    // ============================ METODI PRIVATI ==========================================
+
+    // ============================ METODI PRIVATI PRENOTAZIONE =============================
 
     private boolean eseguiPagamento(Pagamento pagamento, PagamentoBean datiCarta) {
         if (pagamento == null || pagamento.getImporto() == null || pagamento.getImporto() <= 0) {
             return false;
         }
-        return !"0000000000000000".equals(datiCarta.getNumeroCarta());
+        return datiCarta.getNumeroCarta() != null
+                && !"0000000000000000".equals(datiCarta.getNumeroCarta());
     }
 
-    private void salvaPrenotazione(Studente studente, Lezione lezione, LocalTime orarioScelto, Pagamento pagamento) {
+    private void salvaPrenotazione(Studente studente, Lezione lezione, LocalTime orarioScelto) {
         PrenotazioniDAO prenotazioniDAO = FactoryDAO.getInstance().creaPrenotazioniDAO();
         if (prenotazioniDAO == null) {
             throw new IllegalStateException("Impossibile creare la PrenotazioniDAO.");
         }
 
         Prenotazione nuovaPrenotazione = new Prenotazione(studente, lezione, orarioScelto);
-
         prenotazioniDAO.salvaPrenotazione(nuovaPrenotazione);
+        lezione.prenotaOrario(orarioScelto);
+
         System.out.println(prenotazioniDAO.cercaPrenotazioni(studente.getUserID()));
     }
+
+    private LezioneBean convertiInBean(Lezione lezione) {
+        LezioneBean bean = new LezioneBean();
+        List<LocalTime> orariDispoinibili = new ArrayList<>(lezione.getOrariDisponibili());
+
+        bean.setId(lezione.getLezioneID());
+        bean.setNomeInsegnante(lezione.getNomeInsegnante());
+        bean.setData(lezione.getData());
+        bean.setCosto(lezione.getCosto());
+        bean.setStrumento(lezione.getStrumento()) ;
+
+        if (lezione.getOrariDisponibili() != null) {
+            bean.setOrariDisponibili(orariDispoinibili);
+        } else {
+            bean.setOrariDisponibili(new ArrayList<>());
+        }
+
+        return bean;
+    }
+    // =========================================================================================
 }

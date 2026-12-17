@@ -1,6 +1,5 @@
 package org.musichub.com.controllerGrafico;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -8,11 +7,11 @@ import javafx.scene.control.TextField;
 import org.musichub.com.FxmlLoader;
 import org.musichub.com.bean.LezioneBean;
 import org.musichub.com.bean.PagamentoBean;
+import org.musichub.com.bean.UserBean;
 import org.musichub.com.controller.PrenotaLezioniController;
+import org.musichub.com.utils.GestoreSessione;
 
 public class PagamentoControllerGrafico {
-    @FXML
-    private Button pagamento;
 
     @FXML
     private TextField numero;
@@ -24,9 +23,6 @@ public class PagamentoControllerGrafico {
     private TextField cvv;
 
     @FXML
-    private Button tornaIndietro;
-
-    @FXML
     private Label erroreLabel;
 
     @FXML
@@ -34,7 +30,6 @@ public class PagamentoControllerGrafico {
 
     private final PrenotaLezioniController controller = new PrenotaLezioniController();
     private LezioneBean lezioneBean;
-    private PagamentoBean pagamentoBean;
 
     @FXML
     public void initialize() {
@@ -66,4 +61,6 @@ public class PagamentoControllerGrafico {
     public void tornaIndietroClick() {
         FxmlLoader.setPage("/fxml/Prenotazione");
     }
+
+
 }

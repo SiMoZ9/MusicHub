@@ -63,4 +63,32 @@ public class Lezione {
     public Generi getGenere() {
         return genere;
     }
+
+    public void setLezioneID(Integer lezioneID) {
+        this.lezioneID = lezioneID;
+    }
+
+    public void setData(LocalDate data) {
+        this.data = data;
+    }
+
+    public void prenotaOrario(LocalTime orario) {
+        orariDisponibili.remove(orario);
+    }
+    public void setInsegnante(Insegnante insegnante) {
+        this.insegnante = insegnante;
+    }
+
+    public void setStrumento(Strumenti strumento) {
+        this.strumento = strumento;
+    }
+
+    public boolean isOrarioDisponibile(LocalTime orario) {
+        return orario != null && orariDisponibili.contains(orario);
+    }
+
+    public boolean haOrariDisponibili() {
+        return orariDisponibili != null && !orariDisponibili.isEmpty();
+    }
+
 }

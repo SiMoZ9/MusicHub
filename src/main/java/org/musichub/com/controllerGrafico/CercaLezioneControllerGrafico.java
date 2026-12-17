@@ -60,8 +60,13 @@ public class CercaLezioneControllerGrafico {
             );
             List<LezioneBean> lezioni = controller.getLezioni(filtri);
 
+
             if (!lezioni.isEmpty()) {
                 for (LezioneBean lezione : lezioni) {
+
+                    if (lezione.getOrariDisponibili().isEmpty()) {
+
+                    }
 
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/RigaLezione.fxml"));
                     Parent riga = loader.load();

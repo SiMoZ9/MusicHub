@@ -7,6 +7,7 @@ import org.musichub.com.enumerator.TipoUtente;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class Studente extends Utente {
     private final List<Prenotazione> prenotazioniEffettuate;
@@ -35,8 +36,36 @@ public class Studente extends Utente {
     }
 
     public void aggiungiPrenotazione(Prenotazione prenotazione) {
-        if (prenotazione != null && !prenotazioniEffettuate.contains(prenotazione)) {
-            prenotazioniEffettuate.add(prenotazione);
+        if (prenotazione == null) {
+            throw new IllegalArgumentException("La prenotazione non può essere nulla.");
         }
+        if (!appartieneAQuestoStudente(prenotazione)) {
+            throw new IllegalArgumentException("La prenotazione appartiene a un altro studente.");
+        }
+        if (!contienePrenotazione(prenotazione)) {
+            this.prenotazioniEffettuate.add(prenotazione);
+        }
+    }
+
+    private boolean appartieneAQuestoStudente(Prenotazione p) {
+        Studente proprietario = p.getStudente();
+        if (proprietario == null) {
+            return false;
+        }
+        return proprietario == this
+                || (this.getUserID() != null && Objects.equals(this.getUserID(), proprietario.getUserID()));
+    }
+
+    private boolean contienePrenotazione(Prenotazione candidata) {
+        for (Prenotazione p : prenotazioniEffettuate) {
+            if (p == candidata) {
+                return true;
+            }
+            if (candidata.getPrenotazioneID() != null
+                    && Objects.equals(candidata.getPrenotazioneID(), p.getPrenotazioneID())) {
+                return true;
+            }
+        }
+        return false;
     }
 }

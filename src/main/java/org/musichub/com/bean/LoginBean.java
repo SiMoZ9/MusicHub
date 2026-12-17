@@ -1,8 +1,8 @@
 package org.musichub.com.bean;
 
 public class LoginBean {
-    private String userName;
-    private String password;
+    private final String userName;
+    private final String password;
 
     public LoginBean(String userName, String password) {
         this.userName = userName;

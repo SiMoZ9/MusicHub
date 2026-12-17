@@ -31,8 +31,6 @@ public class PrenotaControllerGrafico {
     @FXML
     private Button pagamento;
 
-    @FXML
-    private Button tornaIndietro;
 
     private final PrenotaLezioniController controller = new PrenotaLezioniController();
     private LezioneBean lezioneBean;
@@ -59,6 +57,7 @@ public class PrenotaControllerGrafico {
 
             if (orari != null && lezioneBean.getOrariDisponibili() != null) {
                 orari.getItems().setAll(lezioneBean.getOrariDisponibili());
+                orari.setValue(null);
             }
         }
 
@@ -71,15 +70,20 @@ public class PrenotaControllerGrafico {
     @FXML
     private void VaiAlPAgamento() {
         LocalTime orarioScelto = orari.getValue();
-        lezioneBean.setOrario(orarioScelto);
         if (lezioneBean == null || orarioScelto == null) {
             throw new SelezioneNonValida("Selezione non valida");
         }
+
+        lezioneBean.setOrario(orarioScelto);
+        controller.selezionaLezione(lezioneBean);
+
         FxmlLoader.setPage("/fxml/Pagamento");
     }
+
 
     @FXML
     private void tornaIndietroClick() {
         FxmlLoader.setPage("/fxml/CercaLezione");
     }
+
 }
