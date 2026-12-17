@@ -16,6 +16,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class PrenotaLezioniController {
 
@@ -45,7 +46,8 @@ public class PrenotaLezioniController {
 
         List<LezioneBean> lezioneBeanList = new ArrayList<>();
         for (Lezione lezione : lezioni) {
-            if (lezione != null && lezione.haOrariDisponibili())
+            if ((lezione != null && lezione.haOrariDisponibili()) &&
+                    !verificaLezionePrenotata(GestoreSessione.getInstance().getStudente(), lezione.getLezioneID()))
                 lezioneBeanList.add(convertiInBean(lezione));
         }
         return lezioneBeanList;
@@ -59,10 +61,6 @@ public class PrenotaLezioniController {
     }
 
 
-    public void selezionaOrario(LocalTime orario) {
-        orarioCorrente = orario;
-    }
-
     public LezioneBean getLezioneSelezionata() {
         if (idLezioneCorrente == null) {
             return null;
@@ -74,7 +72,7 @@ public class PrenotaLezioniController {
         }
 
         LezioneBean bean = convertiInBean(lezione);
-        bean.setOrario(orarioCorrente); // conserva l'orario scelto fino alla schermata Pagamento
+        bean.setOrario(orarioCorrente);
         return bean;
     }
 
@@ -133,6 +131,7 @@ public class PrenotaLezioniController {
         Prenotazione nuovaPrenotazione = new Prenotazione(studente, lezione, orarioScelto);
         prenotazioniDAO.salvaPrenotazione(nuovaPrenotazione);
         lezione.prenotaOrario(orarioScelto);
+        studente.aggiungiPrenotazione(nuovaPrenotazione);
 
         System.out.println(prenotazioniDAO.cercaPrenotazioni(studente.getUserID()));
     }
@@ -154,6 +153,17 @@ public class PrenotaLezioniController {
         }
 
         return bean;
+    }
+
+    private Boolean verificaLezionePrenotata(Studente studente, Integer lezioneID) {
+        List<Prenotazione> prenotazioni = studente.getPrenotazioniEffettuate();
+        if (prenotazioni != null)
+            for (Prenotazione p: prenotazioni) {
+                if (Objects.equals(p.getLezione().getLezioneID(), lezioneID)) {
+                    return true;
+                }
+            }
+        return false;
     }
     // =========================================================================================
 }

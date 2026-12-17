@@ -1,15 +1,12 @@
 package org.musichub.com.controllerGrafico;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import org.musichub.com.FxmlLoader;
 import org.musichub.com.bean.LezioneBean;
 import org.musichub.com.bean.PagamentoBean;
-import org.musichub.com.bean.UserBean;
 import org.musichub.com.controller.PrenotaLezioniController;
-import org.musichub.com.utils.GestoreSessione;
 
 public class PagamentoControllerGrafico {
 
@@ -48,12 +45,9 @@ public class PagamentoControllerGrafico {
         try {
             controller.eseguiPrenotazione(pagamentoBean, lezioneBean);
             System.out.println("Pagamento effettuato");
-            Thread.sleep(5000);
             FxmlLoader.setPage("/fxml/HomepageStudent");
         } catch (IllegalArgumentException | IllegalStateException e) {
             erroreLabel.setText(e.getMessage());
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
         }
     }
 
