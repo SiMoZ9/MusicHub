@@ -1,6 +1,7 @@
 package org.musichub.com.controllerGrafico;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import org.musichub.com.FxmlLoader;
@@ -25,11 +26,16 @@ public class PagamentoControllerGrafico {
     @FXML
     private Label lezioneIdLabel;
 
+    @FXML
+    private Button pagamento;
+
     private final PrenotaLezioniController controller = new PrenotaLezioniController();
     private LezioneBean lezioneBean;
 
     @FXML
     public void initialize() {
+
+
         this.lezioneBean = controller.getLezioneSelezionata();
         if (lezioneBean == null) {
             throw new IllegalStateException("Lezione non trovata");
@@ -41,7 +47,14 @@ public class PagamentoControllerGrafico {
     @FXML
     public void paga() {
         erroreLabel.setText("");
+        if (!verificaDatiBean()) {
+            erroreLabel.setText("Inserisici i dati");
+            return;
+        }
         PagamentoBean pagamentoBean = new PagamentoBean(numero.getText(), scadenza.getText(), cvv.getText());
+
+        pagamento.setDisable(false);
+
         try {
             controller.eseguiPrenotazione(pagamentoBean, lezioneBean);
             System.out.println("Pagamento effettuato");
@@ -56,5 +69,11 @@ public class PagamentoControllerGrafico {
         FxmlLoader.setPage("/fxml/Prenotazione");
     }
 
+    private boolean verificaDatiBean() {
+        if (numero.getText().isEmpty() || scadenza.getText().isEmpty() || cvv.getText().isEmpty()) {
+            return false;
+        }
+        return true;
+    }
 
 }
