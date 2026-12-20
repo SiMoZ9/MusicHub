@@ -22,10 +22,11 @@ public class Prenotazione {
         this.lezione = lezione;
     }
 
-    public Prenotazione(Studente studente, Lezione lezione, LocalTime orarioScelto) {
+    public Prenotazione(Studente studente, Lezione lezione, LocalTime orarioScelto, LocalDate data) {
         this.studente = studente;
         this.lezione = lezione;
         this.orarioScelto = orarioScelto;
+        this.dataPrenotazione = data;
     }
 
     public void setDataPrenotazione(LocalDate dataPrenotazione) {
@@ -68,6 +69,7 @@ public class Prenotazione {
         this.prenotazioneID = id;
     }
 
+
     public void conferma() {
         if (statoPrenotazione != StatoPrenotazione.IN_ATTESA) {
             throw new IllegalStateException("No");
@@ -82,10 +84,19 @@ public class Prenotazione {
         this.statoPrenotazione = StatoPrenotazione.ANNULLATA;
     }
 
+    public boolean isAttiva() {
+        return this.statoPrenotazione == StatoPrenotazione.IN_ATTESA
+                || this.statoPrenotazione == StatoPrenotazione.CONFERMATA;
+    }
+
     public boolean isPrenotazioneAncoraValida() {
-        if (lezione.getData().isBefore(dataPrenotazione)) {
-            return true;
+        if (!isAttiva() || this.lezione == null || this.lezione.getData() == null) {
+            return false;
         }
-        return false;
+        return !this.lezione.getData().isBefore(LocalDate.now());
+    }
+
+    public String getNomeInsegnante() {
+        return lezione.getNomeInsegnante();
     }
 }

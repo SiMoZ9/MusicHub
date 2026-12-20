@@ -41,4 +41,14 @@ public class Insegnante extends Utente {
             lezioniCreate.add(lezione);
         }
     }
+
+    @Override
+    public boolean miaPrenotazione(Prenotazione p) {
+        return p != null
+                && p.getLezione() != null
+                && p.getLezione().getInsegnante() != null
+                && this.userID != null
+                && this.userID.equals(p.getLezione().getInsegnante().getUserID());
+
+    }
 }

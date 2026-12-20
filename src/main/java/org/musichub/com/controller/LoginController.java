@@ -29,4 +29,8 @@ public class LoginController {
         return null;
     }
 
+    public static void logout() {
+        GestoreSessione.getInstance().logout();
+    }
+
 }

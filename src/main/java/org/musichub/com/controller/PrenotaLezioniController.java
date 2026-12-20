@@ -68,6 +68,9 @@ public class PrenotaLezioniController {
             throw new IllegalArgumentException("Seleziona un orario prima di procedere al pagamento");
         }
 
+        LocalDate dataScelta = lezioneBean.getData();
+
+
         Lezione lezione = getLezioniDAO().cercaLezionePerId(lezioneBean.getId());
         if (lezione == null) {
             throw new IllegalStateException("Lezione non trovata.");
@@ -83,32 +86,35 @@ public class PrenotaLezioniController {
             throw new IllegalStateException("Pagamento rifiutato. Riprova.");
         }
 
-        this.salvaPrenotazione(studenteCorrente, lezione, orarioScelto);
+        this.salvaPrenotazione(studenteCorrente, lezione, orarioScelto, dataScelta);
     }
 
     // ============================ METODI PRENOTAZIONE =====================================
 
     public List<PrenotazioneBean> getPrenotazioniAttive() {
+        Utente utente = GestoreSessione.getInstance().getUtente();
+        if (utente == null || utente.getUserID() == null) {
+            return List.of();
+        }
 
-        TipoUtente tipo = GestoreSessione.getInstance().getTipo();
-        Utente utente;
-        List<PrenotazioneBean> prenotazioneBean = new ArrayList<>();
+        List<Prenotazione> prenotazioni = getPrenotazioniDAO().cercaPrenotazioni(utente.getUserID());
+        List<PrenotazioneBean> prenotazioniBean = new ArrayList<>();
 
-        List<Prenotazione> prenotazione;
-        switch (tipo) {
-            case STUDENTE -> {
-                utente = GestoreSessione.getInstance().getStudente();
-                prenotazione = getPrenotazioniDAO().cercaPrenotazioni(utente.getUserID());
-                for (Prenotazione p: prenotazione) {
-                    prenotazioneBean.add(convertiPrenotazioneBean(p));
-                }
 
-            }
-            case INSEGNANTE -> {
-                utente = GestoreSessione.getInstance().getInsegnante();
+        if (prenotazioni == null) {
+            return prenotazioniBean;
+        }
+
+        for (Prenotazione p : prenotazioni) {
+            System.out.println(p);
+            System.out.println(p.isPrenotazioneAncoraValida());
+            System.out.println(utente.miaPrenotazione(p));
+            if (p != null && p.isPrenotazioneAncoraValida() && utente.miaPrenotazione(p)) {
+                System.out.println(p);
+                prenotazioniBean.add(convertiPrenotazioneBean(p));
             }
         }
-        return prenotazioneBean;
+        return prenotazioniBean;
     }
 
     // ============================ METODI PRIVATI ==========================================
@@ -123,18 +129,16 @@ public class PrenotaLezioniController {
                 && !"0000000000000000".equals(datiCarta.getNumeroCarta());
     }
 
-    private void salvaPrenotazione(Studente studente, Lezione lezione, LocalTime orarioScelto) {
+    private void salvaPrenotazione(Studente studente, Lezione lezione, LocalTime orarioScelto, LocalDate data) {
         PrenotazioniDAO prenotazioniDAO = FactoryDAO.getInstance().creaPrenotazioniDAO();
         if (prenotazioniDAO == null) {
             throw new IllegalStateException("Impossibile creare la PrenotazioniDAO.");
         }
 
-        Prenotazione nuovaPrenotazione = new Prenotazione(studente, lezione, orarioScelto);
+        Prenotazione nuovaPrenotazione = new Prenotazione(studente, lezione, orarioScelto, data);
         prenotazioniDAO.salvaPrenotazione(nuovaPrenotazione);
         lezione.prenotaOrario(orarioScelto);
         studente.aggiungiPrenotazione(nuovaPrenotazione);
-
-        System.out.println(prenotazioniDAO.cercaPrenotazioni(studente.getUserID()));
     }
 
     private LezioneBean convertiLezioneBean(Lezione lezione) {
@@ -159,6 +163,9 @@ public class PrenotaLezioniController {
         PrenotazioneBean bean = new PrenotazioneBean();
 
         bean.setPrenotazioneID(prenotazione.getPrenotazioneID());
+        bean.setInsegnante(prenotazione.getNomeInsegnante());
+        bean.setData(prenotazione.getDataPrenotazione());
+        bean.setOra(prenotazione.getOrarioScelto());
         bean.setStatoPrenotazione(prenotazione.getStatoPrenotazione());
         bean.setLezioneID(prenotazione.getLezione().getLezioneID());
 

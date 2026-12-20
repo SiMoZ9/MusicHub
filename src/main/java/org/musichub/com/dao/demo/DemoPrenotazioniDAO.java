@@ -1,6 +1,7 @@
 package org.musichub.com.dao.demo;
 
 import org.musichub.com.dao.PrenotazioniDAO;
+import org.musichub.com.enumerator.StatoPrenotazione;
 import org.musichub.com.model.Prenotazione;
 
 import java.util.ArrayList;
@@ -31,6 +32,7 @@ public class DemoPrenotazioniDAO implements PrenotazioniDAO {
     @Override
     public void salvaPrenotazione(Prenotazione prenotazione) {
         if (prenotazione.getPrenotazioneID() == null) {
+            prenotazione.setStatoPrenotazione(StatoPrenotazione.IN_ATTESA);
             prenotazione.setPrenotazioneID(counterID++);
             prenotazioni.add(prenotazione);
         }

@@ -68,4 +68,9 @@ public class Studente extends Utente {
         }
         return false;
     }
+
+    @Override
+    public boolean miaPrenotazione(Prenotazione p) {
+        return this.userID.equals(p.getStudente().getUserID());
+    }
 }

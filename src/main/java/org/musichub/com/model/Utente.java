@@ -14,8 +14,8 @@ public abstract class Utente {
     private String nome;
     private String cognome;
     private String passwordHash;
-    private final List<Strumenti> strumenti;
-    private final List<Generi> generi;
+    private List<Strumenti> strumenti;
+    private List<Generi> generi;
 
     protected Utente(Integer userID, String userName, String nome, String cognome,
                      String passwordHash, List<Strumenti> strumenti, List<Generi> generi) {
@@ -41,6 +41,23 @@ public abstract class Utente {
     public String getUserName() { return userName; }
     public String getNome() { return nome; }
     public String getCognome() { return cognome; }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setCognome(String cognome) {
+        this.cognome = cognome;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
     public String getPasswordHash() { return passwordHash; }
 
     public List<Strumenti> getStrumenti() {
@@ -50,4 +67,14 @@ public abstract class Utente {
     public List<Generi> getGeneri() {
         return Collections.unmodifiableList(generi);
     }
+
+    public void setStrumenti(List<Strumenti> strumenti) {
+        this.strumenti = strumenti;
+    }
+
+    public void setGeneri(List<Generi> generi) {
+        this.generi = generi;
+    }
+
+    public abstract boolean miaPrenotazione(Prenotazione p);
 }

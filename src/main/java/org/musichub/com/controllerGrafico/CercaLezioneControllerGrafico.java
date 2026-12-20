@@ -20,7 +20,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class CercaLezioneControllerGrafico {
-    public PrenotaLezioniController controller = new PrenotaLezioniController();
+    private final PrenotaLezioniController controller = new PrenotaLezioniController();
 
     @FXML
     public DatePicker data;
