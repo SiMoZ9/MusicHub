@@ -7,7 +7,7 @@ import javafx.scene.control.Label;
 import org.musichub.com.FxmlLoader;
 import org.musichub.com.bean.LezioneBean;
 
-public class RigaControllerGrafico {
+public class RigaLezioniControllerGrafico {
 
     @FXML
     public Button prenotaLezione;

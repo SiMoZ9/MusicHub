@@ -80,6 +80,12 @@ public class Prenotazione {
             throw new IllegalStateException("");
         }
         this.statoPrenotazione = StatoPrenotazione.ANNULLATA;
+    }
 
+    public boolean isPrenotazioneAncoraValida() {
+        if (lezione.getData().isBefore(dataPrenotazione)) {
+            return true;
+        }
+        return false;
     }
 }

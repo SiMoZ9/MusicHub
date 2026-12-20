@@ -3,15 +3,13 @@ package org.musichub.com.bean;
 import org.musichub.com.enumerator.StatoPrenotazione;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
+
 
 public class PrenotazioneBean {
     private Integer prenotazioneID;
     private Integer lezioneID;
-    private String nomeInsegnante;
-    private LocalDate data;
-    private LocalTime orario;
     private StatoPrenotazione statoPrenotazione;
+    private LocalDate data;
 
     public Integer getPrenotazioneID() {
         return prenotazioneID;
@@ -29,12 +27,12 @@ public class PrenotazioneBean {
         this.lezioneID = lezioneID;
     }
 
-    public String getNomeInsegnante() {
-        return nomeInsegnante;
+    public StatoPrenotazione getStatoPrenotazione() {
+        return statoPrenotazione;
     }
 
-    public void setNomeInsegnante(String nomeInsegnante) {
-        this.nomeInsegnante = nomeInsegnante;
+    public void setStatoPrenotazione(StatoPrenotazione statoPrenotazione) {
+        this.statoPrenotazione = statoPrenotazione;
     }
 
     public LocalDate getData() {
@@ -43,21 +41,5 @@ public class PrenotazioneBean {
 
     public void setData(LocalDate data) {
         this.data = data;
-    }
-
-    public LocalTime getOrario() {
-        return orario;
-    }
-
-    public void setOrario(LocalTime orario) {
-        this.orario = orario;
-    }
-
-    public StatoPrenotazione getStatoPrenotazione() {
-        return statoPrenotazione;
-    }
-
-    public void setStatoPrenotazione(StatoPrenotazione statoPrenotazione) {
-        this.statoPrenotazione = statoPrenotazione;
     }
 }

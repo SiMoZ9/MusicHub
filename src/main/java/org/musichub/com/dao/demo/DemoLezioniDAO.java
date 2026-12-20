@@ -32,6 +32,26 @@ public class DemoLezioniDAO implements LezioniDAO {
                 Strumenti.Chitarra,
                 Generi.Metal
         ));
+        lezioni.add(new Lezione(
+                2,
+                LocalDate.of(2026, 12, 20),
+                30,
+                new ArrayList<>(List.of(LocalTime.of(9, 0), LocalTime.of(9, 30))),
+                30.00,
+                insegnanti.getFirst(),
+                Strumenti.Chitarra,
+                Generi.Metal
+        ));
+        lezioni.add(new Lezione(
+                3,
+                LocalDate.of(2026, 12, 21),
+                30,
+                new ArrayList<>(List.of(LocalTime.of(9, 0), LocalTime.of(9, 30))),
+                30.00,
+                insegnanti.getFirst(),
+                Strumenti.Chitarra,
+                Generi.Metal
+        ));
     }
 
     @Override

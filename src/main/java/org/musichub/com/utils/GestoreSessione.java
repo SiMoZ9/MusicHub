@@ -1,5 +1,6 @@
 package org.musichub.com.utils;
 
+import org.musichub.com.enumerator.TipoUtente;
 import org.musichub.com.model.Insegnante;
 import org.musichub.com.model.Studente;
 import org.musichub.com.model.Utente;
@@ -43,6 +44,10 @@ public class GestoreSessione {
             return i;
         }
         return null;
+    }
+
+    public TipoUtente getTipo() {
+        return utenteLoggato.getTipo();
     }
 
     public boolean isLoggedIn() {

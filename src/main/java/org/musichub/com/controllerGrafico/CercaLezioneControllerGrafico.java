@@ -71,7 +71,7 @@ public class CercaLezioneControllerGrafico {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/RigaLezione.fxml"));
                     Parent riga = loader.load();
 
-                    RigaControllerGrafico rigaController = loader.getController();
+                    RigaLezioniControllerGrafico rigaController = loader.getController();
                     rigaController.setDati(lezione);
 
                     vboxLezioniDisponibili.getChildren().add(riga);
