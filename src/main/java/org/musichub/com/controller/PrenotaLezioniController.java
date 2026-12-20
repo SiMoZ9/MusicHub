@@ -20,9 +20,6 @@ import java.util.Objects;
 
 public class PrenotaLezioniController {
 
-    private static Integer idLezioneCorrente;
-    private static LocalTime orarioCorrente;
-
     public PrenotaLezioniController() {}
 
     private LezioniDAO getLezioniDAO() {
@@ -47,33 +44,24 @@ public class PrenotaLezioniController {
         List<LezioneBean> lezioneBeanList = new ArrayList<>();
         for (Lezione lezione : lezioni) {
             if ((lezione != null && lezione.haOrariDisponibili()) &&
-                    !verificaLezionePrenotata(GestoreSessione.getInstance().getStudente(), lezione.getLezioneID()))
+                    !verificaLezionePrenotata(GestoreSessione.getInstance().getStudente(), lezione.getLezioneID())) {
                 lezioneBeanList.add(convertiInBean(lezione));
+            }
         }
         return lezioneBeanList;
     }
 
-    public void selezionaLezione(LezioneBean lezioneBean) {
-        if (lezioneBean != null) {
-            idLezioneCorrente = lezioneBean.getId();
-            orarioCorrente = lezioneBean.getOrario();
-        }
-    }
-
-
-    public LezioneBean getLezioneSelezionata() {
-        if (idLezioneCorrente == null) {
+    public LezioneBean getLezionePerId(Integer idLezione) {
+        if (idLezione == null) {
             return null;
         }
 
-        Lezione lezione = getLezioniDAO().cercaLezionePerId(idLezioneCorrente);
+        Lezione lezione = getLezioniDAO().cercaLezionePerId(idLezione);
         if (lezione == null) {
             return null;
         }
 
-        LezioneBean bean = convertiInBean(lezione);
-        bean.setOrario(orarioCorrente);
-        return bean;
+        return convertiInBean(lezione);
     }
 
     public void eseguiPrenotazione(PagamentoBean pagamentoBean, LezioneBean lezioneBean) {
@@ -81,20 +69,19 @@ public class PrenotaLezioniController {
             throw new IllegalArgumentException("Dati di pagamento mancanti");
         }
 
-        if (idLezioneCorrente == null) {
+        if (lezioneBean == null || lezioneBean.getId() == null) {
             throw new IllegalStateException("Nessuna lezione selezionata");
         }
 
-        Lezione lezione = getLezioniDAO().cercaLezionePerId(idLezioneCorrente);
-        if (lezione == null) {
-            throw new IllegalStateException("Lezione non trovata.");
-        }
-
-        LocalTime orarioScelto = (lezioneBean != null && lezioneBean.getOrario() != null) ? lezioneBean.getOrario() : orarioCorrente;
+        LocalTime orarioScelto = lezioneBean.getOrario();
         if (orarioScelto == null) {
             throw new IllegalArgumentException("Seleziona un orario prima di procedere al pagamento");
         }
 
+        Lezione lezione = getLezioniDAO().cercaLezionePerId(lezioneBean.getId());
+        if (lezione == null) {
+            throw new IllegalStateException("Lezione non trovata.");
+        }
 
         Studente studenteCorrente = GestoreSessione.getInstance().getStudente();
         if (studenteCorrente == null) {
@@ -107,7 +94,6 @@ public class PrenotaLezioniController {
         }
 
         this.salvaPrenotazione(studenteCorrente, lezione, orarioScelto);
-        orarioCorrente = null;
     }
 
     // ============================ METODI PRIVATI ==========================================
@@ -138,16 +124,15 @@ public class PrenotaLezioniController {
 
     private LezioneBean convertiInBean(Lezione lezione) {
         LezioneBean bean = new LezioneBean();
-        List<LocalTime> orariDispoinibili = new ArrayList<>(lezione.getOrariDisponibili());
 
         bean.setId(lezione.getLezioneID());
         bean.setNomeInsegnante(lezione.getNomeInsegnante());
         bean.setData(lezione.getData());
         bean.setCosto(lezione.getCosto());
-        bean.setStrumento(lezione.getStrumento()) ;
+        bean.setStrumento(lezione.getStrumento());
 
         if (lezione.getOrariDisponibili() != null) {
-            bean.setOrariDisponibili(orariDispoinibili);
+            bean.setOrariDisponibili(new ArrayList<>(lezione.getOrariDisponibili()));
         } else {
             bean.setOrariDisponibili(new ArrayList<>());
         }
@@ -157,12 +142,13 @@ public class PrenotaLezioniController {
 
     private Boolean verificaLezionePrenotata(Studente studente, Integer lezioneID) {
         List<Prenotazione> prenotazioni = studente.getPrenotazioniEffettuate();
-        if (prenotazioni != null)
-            for (Prenotazione p: prenotazioni) {
+        if (prenotazioni != null) {
+            for (Prenotazione p : prenotazioni) {
                 if (Objects.equals(p.getLezione().getLezioneID(), lezioneID)) {
                     return true;
                 }
             }
+        }
         return false;
     }
     // =========================================================================================

@@ -1,11 +1,11 @@
 package org.musichub.com.controllerGrafico;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import org.musichub.com.FxmlLoader;
 import org.musichub.com.bean.LezioneBean;
-import org.musichub.com.controller.PrenotaLezioniController;
 
 public class RigaControllerGrafico {
 
@@ -24,7 +24,6 @@ public class RigaControllerGrafico {
     @FXML
     private Label costo;
 
-    private final PrenotaLezioniController controller = new PrenotaLezioniController();
     private LezioneBean lezioneSelezionata;
 
     public void setDati(LezioneBean lezione) {
@@ -37,11 +36,9 @@ public class RigaControllerGrafico {
             if (lezione.getData() != null) {
                 data.setText(lezione.getData().toString());
             }
-
             if (lezione.getStrumento() != null) {
                 strumento.setText(lezione.getStrumento().toString());
             }
-
             if (lezione.getCosto() != null) {
                 costo.setText(lezione.getCosto() + " €");
             }
@@ -50,12 +47,12 @@ public class RigaControllerGrafico {
 
     @FXML
     public void selezionaLezione() {
-
         if (lezioneSelezionata == null) {
             throw new IllegalStateException("Nessuna lezione selezionata");
         }
-        controller.selezionaLezione(lezioneSelezionata);
-        FxmlLoader.setPage("/fxml/Prenotazione");
 
+        FXMLLoader loader = FxmlLoader.setPage("/fxml/Prenotazione");
+        PrenotaControllerGrafico prenotaController = loader.getController();
+        prenotaController.setLezione(lezioneSelezionata);
     }
 }

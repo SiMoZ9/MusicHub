@@ -1,6 +1,7 @@
 package org.musichub.com.controllerGrafico;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -34,25 +35,31 @@ public class PagamentoControllerGrafico {
 
     @FXML
     public void initialize() {
+        if (erroreLabel != null) {
+            erroreLabel.setText("");
+        }
+    }
 
-
-        this.lezioneBean = controller.getLezioneSelezionata();
+    public void setLezione(LezioneBean lezioneBean) {
         if (lezioneBean == null) {
             throw new IllegalStateException("Lezione non trovata");
         }
 
-        lezioneIdLabel.setText("ID Lezione: " + lezioneBean.getId().toString());
+        this.lezioneBean = lezioneBean;
+        if (lezioneIdLabel != null && lezioneBean.getId() != null) {
+            lezioneIdLabel.setText("ID Lezione: " + lezioneBean.getId());
+        }
     }
 
     @FXML
     public void paga() {
         erroreLabel.setText("");
         if (!verificaDatiBean()) {
-            erroreLabel.setText("Inserisici i dati");
+            erroreLabel.setText("Inserisci i dati");
             return;
         }
-        PagamentoBean pagamentoBean = new PagamentoBean(numero.getText(), scadenza.getText(), cvv.getText());
 
+        PagamentoBean pagamentoBean = new PagamentoBean(numero.getText(), scadenza.getText(), cvv.getText());
         pagamento.setDisable(false);
 
         try {
@@ -66,14 +73,16 @@ public class PagamentoControllerGrafico {
 
     @FXML
     public void tornaIndietroClick() {
-        FxmlLoader.setPage("/fxml/Prenotazione");
+        FXMLLoader loader = FxmlLoader.setPage("/fxml/Prenotazione");
+        PrenotaControllerGrafico prenotaController = loader.getController();
+        if (prenotaController != null && lezioneBean != null) {
+            prenotaController.setLezione(lezioneBean);
+        }
     }
 
     private boolean verificaDatiBean() {
-        if (numero.getText().isEmpty() || scadenza.getText().isEmpty() || cvv.getText().isEmpty()) {
-            return false;
-        }
-        return true;
+        return !numero.getText().isEmpty()
+                && !scadenza.getText().isEmpty()
+                && !cvv.getText().isEmpty();
     }
-
 }
