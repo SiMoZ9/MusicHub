@@ -4,7 +4,9 @@ import org.musichub.com.enumerator.Generi;
 import org.musichub.com.enumerator.Strumenti;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Lezione {
@@ -72,9 +74,6 @@ public class Lezione {
         this.data = data;
     }
 
-    public void prenotaOrario(LocalTime orario) {
-        orariDisponibili.remove(orario);
-    }
     public void setInsegnante(Insegnante insegnante) {
         this.insegnante = insegnante;
     }
@@ -86,6 +85,47 @@ public class Lezione {
 
     public boolean haOrariDisponibili() {
         return orariDisponibili != null && !orariDisponibili.isEmpty();
+    }
+
+    public boolean isOrarioDisponibile(LocalTime orario) {
+        return orario != null && this.orariDisponibili.contains(orario);
+    }
+
+    public List<LocalTime> getOrariPrenotabili(LocalDateTime adesso) {
+        List<LocalTime> orariValidi = new ArrayList<>();
+
+        if (this.data == null || this.orariDisponibili == null || adesso == null) {
+            return orariValidi;
+        }
+        if (this.data.isBefore(adesso.toLocalDate())) {
+            return orariValidi;
+        }
+        if (this.data.isAfter(adesso.toLocalDate())) {
+            return new ArrayList<>(this.orariDisponibili);
+        }
+        for (LocalTime orario : this.orariDisponibili) {
+            if (orario != null && LocalDateTime.of(this.data, orario).isAfter(adesso)) {
+                orariValidi.add(orario);
+            }
+        }
+        return orariValidi;
+    }
+
+    public boolean isOrarioPrenotabile(LocalTime orario, LocalDateTime adesso) {
+        if (!isOrarioDisponibile(orario) || this.data == null || adesso == null) {
+            return false;
+        }
+        return LocalDateTime.of(this.data, orario).isAfter(adesso);
+    }
+
+    /**
+     * Metodo di dominio controllato: rimuove lo slot prenotato.
+     */
+    public void prenotaOrario(LocalTime orario) {
+        if (!isOrarioDisponibile(orario)) {
+            throw new IllegalStateException("L'orario selezionato non è più disponibile.");
+        }
+        this.orariDisponibili.remove(orario);
     }
 
 }

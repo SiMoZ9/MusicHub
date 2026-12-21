@@ -7,7 +7,7 @@ import org.musichub.com.enumerator.ModalitaPrersistenza;
 
 public abstract class FactoryDAO {
 
-    private static FactoryDAO instance;
+    private static ModalitaPrersistenza modalitaConfigurata;
 
     protected FactoryDAO() {}
 
@@ -16,21 +16,34 @@ public abstract class FactoryDAO {
     public abstract NotificheDAO creaNotificheDAO();
     public abstract UserDAO creaUserDAO();
 
-    public static synchronized void configura(ModalitaPrersistenza modalita) {
-        if (modalita == null) {
-            throw new IllegalArgumentException("Modalità di persistenza non valida.");
-        }
-        switch (modalita) {
-            case DEMO -> instance = new DemoDAOFactory();
-            case FILESYSTEM -> instance = new FileSystemDAOFactory();
-            case DB -> instance = new DBDaoFactory();
+    private static final class Holder {
+        private static final FactoryDAO INSTANCE = creaFactory();
+
+        private Holder() {}
+
+        private static FactoryDAO creaFactory() {
+            return switch (modalitaConfigurata) {
+                case DEMO -> new DemoDAOFactory();
+                case FILESYSTEM -> new FileSystemDAOFactory();
+                case DB -> new DBDaoFactory();
+            };
         }
     }
 
-    public static synchronized FactoryDAO getInstance() {
-        if (instance == null) {
+    public static void configura(ModalitaPrersistenza modalita) {
+        if (modalita == null) {
+            throw new IllegalArgumentException("Modalità di persistenza non valida.");
+        }
+        if (modalitaConfigurata != null) {
+            throw new IllegalStateException("FactoryDAO già configurata con modalità: " + modalitaConfigurata);
+        }
+        modalitaConfigurata = modalita;
+    }
+
+    public static FactoryDAO getInstance() {
+        if (modalitaConfigurata == null) {
             throw new IllegalStateException("FactoryDAO non configurata! Selezionare prima la persistenza.");
         }
-        return instance;
+        return Holder.INSTANCE;
     }
 }
