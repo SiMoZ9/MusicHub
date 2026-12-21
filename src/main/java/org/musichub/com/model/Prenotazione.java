@@ -84,7 +84,7 @@ public class Prenotazione {
         this.statoPrenotazione = StatoPrenotazione.ANNULLATA;
     }
 
-    public boolean isAttiva() {
+    private boolean isAttiva() {
         return this.statoPrenotazione == StatoPrenotazione.IN_ATTESA
                 || this.statoPrenotazione == StatoPrenotazione.CONFERMATA;
     }

@@ -10,12 +10,12 @@ import java.util.List;
 public class Lezione {
     private Integer lezioneID;
     private LocalDate data;
-    private Integer durata;
-    private List<LocalTime> orariDisponibili;
-    private Double costo;
+    private final Integer durata;
+    private final List<LocalTime> orariDisponibili;
+    private final Double costo;
     private Insegnante insegnante;
     private Strumenti strumento;
-    private Generi genere;
+    private final Generi genere;
 
     public Lezione(Integer lezioneID, LocalDate data, Integer durata, List<LocalTime> orariDisponibili, Double costo, Insegnante insegnante, Strumenti strumento, Generi genere) {
         this.lezioneID = lezioneID;
@@ -83,9 +83,6 @@ public class Lezione {
         this.strumento = strumento;
     }
 
-    public boolean isOrarioDisponibile(LocalTime orario) {
-        return orario != null && orariDisponibili.contains(orario);
-    }
 
     public boolean haOrariDisponibili() {
         return orariDisponibili != null && !orariDisponibili.isEmpty();

@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Studente extends Utente {
-    private final List<Prenotazione> prenotazioniEffettuate;
+    private List<Prenotazione> prenotazioniEffettuate;
 
     public Studente(Integer userID, String userName, String nome, String cognome,
                     String passwordHash, List<Strumenti> strumenti, List<Generi> generi) {
@@ -35,7 +35,7 @@ public class Studente extends Utente {
         return Collections.unmodifiableList(prenotazioniEffettuate);
     }
 
-    public void aggiungiPrenotazione(Prenotazione prenotazione) {
+    public void setPrenotazione(Prenotazione prenotazione) {
         if (prenotazione == null) {
             throw new IllegalArgumentException("La prenotazione non può essere nulla.");
         }

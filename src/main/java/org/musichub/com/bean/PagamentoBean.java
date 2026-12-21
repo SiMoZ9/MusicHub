@@ -12,7 +12,6 @@ public class PagamentoBean {
     private Integer pagamentoID;
     private Integer lezioneID;
 
-    public PagamentoBean() {}
 
     public PagamentoBean(String numeroCarta, String scadenza, String cvv) {
         this.numeroCarta = numeroCarta;

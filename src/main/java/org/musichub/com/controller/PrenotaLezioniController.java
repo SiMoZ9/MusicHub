@@ -106,11 +106,7 @@ public class PrenotaLezioniController {
         }
 
         for (Prenotazione p : prenotazioni) {
-            System.out.println(p);
-            System.out.println(p.isPrenotazioneAncoraValida());
-            System.out.println(utente.miaPrenotazione(p));
             if (p != null && p.isPrenotazioneAncoraValida() && utente.miaPrenotazione(p)) {
-                System.out.println(p);
                 prenotazioniBean.add(convertiPrenotazioneBean(p));
             }
         }
@@ -138,7 +134,7 @@ public class PrenotaLezioniController {
         Prenotazione nuovaPrenotazione = new Prenotazione(studente, lezione, orarioScelto, data);
         prenotazioniDAO.salvaPrenotazione(nuovaPrenotazione);
         lezione.prenotaOrario(orarioScelto);
-        studente.aggiungiPrenotazione(nuovaPrenotazione);
+        studente.setPrenotazione(nuovaPrenotazione);
     }
 
     private LezioneBean convertiLezioneBean(Lezione lezione) {
