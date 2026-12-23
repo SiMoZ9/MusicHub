@@ -29,7 +29,7 @@ public class DemoLezioniDAO implements LezioniDAO {
                 new ArrayList<>(List.of(LocalTime.of(9, 0), LocalTime.of(9, 30))),
                 30.00,
                 insegnanti.getFirst(),
-                Strumenti.Chitarra,
+                Strumenti.CHITARRA,
                 Generi.Metal
         ));
         lezioni.add(new Lezione(
@@ -39,7 +39,7 @@ public class DemoLezioniDAO implements LezioniDAO {
                 new ArrayList<>(List.of(LocalTime.of(9, 0), LocalTime.of(9, 30))),
                 30.00,
                 insegnanti.getFirst(),
-                Strumenti.Chitarra,
+                Strumenti.CHITARRA,
                 Generi.Metal
         ));
         lezioni.add(new Lezione(
@@ -49,7 +49,7 @@ public class DemoLezioniDAO implements LezioniDAO {
                 new ArrayList<>(List.of(LocalTime.of(9, 0), LocalTime.of(9, 30))),
                 30.00,
                 insegnanti.getFirst(),
-                Strumenti.Chitarra,
+                Strumenti.BATTERIA,
                 Generi.Metal
         ));
     }
