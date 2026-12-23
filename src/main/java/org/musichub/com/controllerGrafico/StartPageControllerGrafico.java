@@ -43,10 +43,10 @@ public class StartPageControllerGrafico {
 
 
         Colori.setToggleGroup(modalitaGUI);
-        Colori.setUserData(ModalitaGUI.Colori);
+        Colori.setUserData(ModalitaGUI.COLORI);
 
         BiancoNero.setToggleGroup(modalitaGUI);
-        BiancoNero.setUserData(ModalitaGUI.BiancoNero);
+        BiancoNero.setUserData(ModalitaGUI.BIANCONERO);
 
 
     }
@@ -63,10 +63,10 @@ public class StartPageControllerGrafico {
         FactoryDAO.configura(persistenzaScelta);
         System.out.println(FactoryDAO.getInstance());
 
-        if (guiScelta == ModalitaGUI.BiancoNero) {
-            ModalitaUI.setModalita(ModalitaGUI.BiancoNero);
+        if (guiScelta == ModalitaGUI.BIANCONERO) {
+            ModalitaUI.setModalita(ModalitaGUI.BIANCONERO);
         } else {
-            ModalitaUI.setModalita(ModalitaGUI.Colori);
+            ModalitaUI.setModalita(ModalitaGUI.COLORI);
         }
 
         FxmlLoader.setPage("/fxml/Login");

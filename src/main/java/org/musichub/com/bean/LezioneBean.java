@@ -15,7 +15,6 @@ public class LezioneBean {
     private List<LocalTime> orariDisponibili;
     private LocalTime orario;
 
-    public LezioneBean() {}
 
     public Integer getId() { return id; }
     public void setId(int id) { this.id = id; }
