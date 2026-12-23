@@ -4,6 +4,7 @@ import org.musichub.com.enumerator.StatoPrenotazione;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.ZoneId;
 
 public class Prenotazione {
     private StatoPrenotazione statoPrenotazione;
@@ -93,7 +94,7 @@ public class Prenotazione {
         if (!isAttiva() || this.lezione == null || this.lezione.getData() == null) {
             return false;
         }
-        return !this.lezione.getData().isBefore(LocalDate.now());
+        return !this.lezione.getData().isBefore(LocalDate.now(ZoneId.of("Europe/Rome")));
     }
 
     public String getNomeInsegnante() {

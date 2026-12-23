@@ -118,9 +118,6 @@ public class Lezione {
         return LocalDateTime.of(this.data, orario).isAfter(adesso);
     }
 
-    /**
-     * Metodo di dominio controllato: rimuove lo slot prenotato.
-     */
     public void prenotaOrario(LocalTime orario) {
         if (!isOrarioDisponibile(orario)) {
             throw new IllegalStateException("L'orario selezionato non è più disponibile.");

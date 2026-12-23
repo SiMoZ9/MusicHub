@@ -2,26 +2,28 @@ package org.musichub.com.controllerGrafico;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.musichub.com.FxmlLoader;
 import org.musichub.com.bean.FiltriBean;
 import org.musichub.com.bean.LezioneBean;
 import org.musichub.com.controller.PrenotaLezioniController;
+import org.musichub.com.eccezioni.DatiNonValidiException;
 import org.musichub.com.enumerator.Generi;
 import org.musichub.com.enumerator.Strumenti;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
 
 public class CercaLezioneControllerGrafico {
+
     private static final ZoneId ZONA_ITALIA = ZoneId.of("Europe/Rome");
     private final PrenotaLezioniController controller = new PrenotaLezioniController();
 
@@ -36,9 +38,6 @@ public class CercaLezioneControllerGrafico {
 
     @FXML
     private VBox vboxLezioniDisponibili;
-
-    @FXML
-    private Button prenotaLezione;
 
     @FXML
     public void initialize() {
@@ -58,11 +57,11 @@ public class CercaLezioneControllerGrafico {
 
     @FXML
     public void onTornaAllaHomeClick() {
-        FxmlLoader.setPage("/fxml/HomePageStudent");
+        FxmlLoader.setPage("/fxml/HomepageStudent");
     }
 
     @FXML
-    public void cercaLezioni() {
+    public void cercaLezioni()  {
         vboxLezioniDisponibili.getChildren().clear();
 
         LocalDate dataScelta = data.getValue();
@@ -77,33 +76,62 @@ public class CercaLezioneControllerGrafico {
         }
 
         try {
-            FiltriBean filtri = controllaFiltri(dataScelta, strumentoScelto, genereScelto);
+            FiltriBean filtri = new FiltriBean(dataScelta, strumentoScelto, genereScelto);
             List<LezioneBean> lezioni = controller.getLezioni(filtri);
 
-            if (lezioni.isEmpty()) {
+            if (lezioni == null || lezioni.isEmpty()) {
                 vboxLezioniDisponibili.getChildren().add(
                         new Label("Nessuna lezione disponibile per la data e i filtri selezionati.")
                 );
                 return;
             }
+
             for (LezioneBean lezione : lezioni) {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/RigaLezione.fxml"));
-                Parent riga = loader.load();
-
-                RigaLezioniControllerGrafico rigaController = loader.getController();
-                rigaController.setDati(lezione);
-
+                HBox riga = creaRigaLezione(lezione);
                 vboxLezioniDisponibili.getChildren().add(riga);
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (DatiNonValidiException e) {
             vboxLezioniDisponibili.getChildren().add(
-                    new Label("Errore durante il caricamento dei risultati.")
+                    new Label(e.getMessage())
             );
         }
     }
 
-    private FiltriBean controllaFiltri(LocalDate data, Strumenti strumento, Generi genere) {
-        return new FiltriBean(data, strumento, genere);
+    // Metodo privato per creare le righe in base a quante lezioni trova
+
+    private HBox creaRigaLezione(LezioneBean lezione) {
+        HBox riga = new HBox(15);
+        riga.setAlignment(Pos.CENTER_LEFT);
+        riga.setStyle("-fx-padding: 10; -fx-border-color: #cccccc; -fx-border-radius: 6; -fx-background-color: #ffffff; -fx-background-radius: 6;");
+
+        Label lblInsegnante = new Label(lezione.getNomeInsegnante());
+        lblInsegnante.setPrefWidth(150);
+
+        Label lblData = new Label(lezione.getData().toString());
+        lblData.setPrefWidth(100);
+
+        Label lblStrumento = new Label(lezione.getStrumento().toString());
+        lblStrumento.setPrefWidth(110);
+
+        Label lblCosto = new Label(lezione.getCosto().toString());
+        lblCosto.setPrefWidth(70);
+
+        Button btnPrenota = new Button("Prenota");
+        btnPrenota.setOnAction(event -> selezionaLezione(lezione));
+
+        riga.getChildren().addAll(lblInsegnante, lblData, lblStrumento, lblCosto, btnPrenota);
+        return riga;
+    }
+
+    private void selezionaLezione(LezioneBean lezioneSelezionata) {
+        if (lezioneSelezionata == null) {
+            throw new IllegalStateException("Nessuna lezione selezionata");
+        }
+
+        FXMLLoader loader = FxmlLoader.setPage("/fxml/Prenotazione");
+        PrenotaControllerGrafico prenotaController = loader.getController();
+        if (prenotaController != null) {
+            prenotaController.setLezione(lezioneSelezionata);
+        }
     }
 }

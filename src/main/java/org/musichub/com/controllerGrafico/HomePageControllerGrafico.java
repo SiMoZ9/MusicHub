@@ -1,17 +1,17 @@
 package org.musichub.com.controllerGrafico;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.musichub.com.FxmlLoader;
 import org.musichub.com.bean.PrenotazioneBean;
 import org.musichub.com.controller.LoginController;
 import org.musichub.com.controller.PrenotaLezioniController;
+import org.musichub.com.eccezioni.DAOException;
 
-import java.io.IOException;
 import java.util.List;
 
 public class HomePageControllerGrafico {
@@ -29,41 +29,55 @@ public class HomePageControllerGrafico {
 
     @FXML
     public void initialize() {
-        System.out.println("Cornelio");
         caricaPrenotazioniAttive();
     }
 
-
-    public void caricaPrenotazioniAttive()  {
+    public void caricaPrenotazioniAttive() {
         prenotazioniAttive.getChildren().clear();
 
-        List<PrenotazioneBean> prenotazioni = controller.getPrenotazioniAttive();
+        try {
+            List<PrenotazioneBean> prenotazioni = controller.getPrenotazioniAttive();
 
-        System.out.println("prenotazioni");
-
-        if (prenotazioni == null || prenotazioni.isEmpty()) {
-            prenotazioniAttive.getChildren().add(new Label("Nessuna prenotazione attiva al momento."));
-            return;
-        }
-
-        for (PrenotazioneBean p : prenotazioni) {
-            try {
-                System.out.println(p);
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/RigaPrenotazioni.fxml"));
-                Parent riga = loader.load();
-
-                RigaPrenotazioniStudenteControllerGrafico rigaController = loader.getController();
-                if (rigaController != null) {
-                    rigaController.setDati(p);
-                }
-
-                prenotazioniAttive.getChildren().add(riga);
-            } catch (IOException e) {
-                prenotazioniAttive.getChildren().add(new Label("Errore nel caricamento di una prenotazione."));
-                e.printStackTrace();
+            if (prenotazioni == null || prenotazioni.isEmpty()) {
+                prenotazioniAttive.getChildren().add(new Label("Nessuna prenotazione attiva al momento."));
+                return;
             }
+
+            for (PrenotazioneBean p : prenotazioni) {
+                HBox riga = creaRigaPrenotazione(p);
+                prenotazioniAttive.getChildren().add(riga);
+            }
+        } catch (DAOException _) {
+            prenotazioniAttive.getChildren().add(new Label("Errore nel caricamento delle lezioni"));
         }
     }
+
+    private HBox creaRigaPrenotazione(PrenotazioneBean p) {
+        HBox riga = new HBox(15);
+        riga.setAlignment(Pos.CENTER_LEFT);
+        riga.setStyle("-fx-padding: 10; -fx-border-color: #cccccc; -fx-border-radius: 6; -fx-background-color: #ffffff; -fx-background-radius: 6;");
+
+        Label lblId = new Label(p.getLezioneID() != null ? "ID: " + p.getLezioneID() : "-");
+        lblId.setPrefWidth(70);
+
+        Label lblInsegnante = new Label(p.getInsegnante() != null ? p.getInsegnante() : "-");
+        lblInsegnante.setPrefWidth(70);
+
+        Label lblData = new Label(p.getData() != null ? p.getData().toString() : "-");
+        lblData.setPrefWidth(70);
+
+        Label lblOrario = new Label(p.getOra() != null ? p.getOra().toString() : "-");
+        lblOrario.setPrefWidth(70);
+
+        Label lblStato = new Label(p.getStatoPrenotazione() != null ? p.getStatoPrenotazione().toString() : "-");
+        lblStato.setPrefWidth(70);
+
+        Button btnAnnulla = new Button("Annulla");
+
+        riga.getChildren().addAll(lblId, lblInsegnante, lblData, lblOrario, lblStato, btnAnnulla);
+        return riga;
+    }
+
 
     @FXML
     public void onPrenotaLezioneClick() {
