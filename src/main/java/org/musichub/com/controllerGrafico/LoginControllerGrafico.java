@@ -38,7 +38,10 @@ public class LoginControllerGrafico {
         username = userField.getText();
         password = passwordField.getText();
 
+
+
         LoginBean loginBean = new LoginBean(username, password);
+
 
         try {
             if ((username == null || username.isBlank()) || (password == null || password.isBlank())) {
@@ -49,6 +52,8 @@ public class LoginControllerGrafico {
             LoginController loginController = new LoginController();
             UserBean userBean = loginController.auth(loginBean);
 
+            System.out.println(userBean.getUsername());
+            System.out.println(userBean.getTipo());
 
             switch (userBean.getTipo()) {
                 case STUDENTE -> FxmlLoader.setPage("/fxml/HomepageStudent");

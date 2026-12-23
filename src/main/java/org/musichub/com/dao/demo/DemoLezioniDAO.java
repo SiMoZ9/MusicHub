@@ -17,41 +17,47 @@ public class DemoLezioniDAO implements LezioniDAO {
     private static final List<Insegnante> insegnanti = new ArrayList<>();
 
     static {
-        insegnanti.add(new Insegnante(
+        Insegnante prof = new Insegnante(
                 2, "prof", "Luigi", "Verdi", "1234",
-                new ArrayList<>(),
                 new ArrayList<>()
-        ));
-        lezioni.add(new Lezione(
-                1,
-                LocalDate.of(2026, 12, 24),
+        );
+        insegnanti.add(prof);
+
+        Lezione l1 = new Lezione(
                 30,
                 new ArrayList<>(List.of(LocalTime.of(9, 0), LocalTime.of(9, 30))),
                 30.00,
-                insegnanti.getFirst(),
-                Strumenti.CHITARRA,
                 Generi.METAL
-        ));
-        lezioni.add(new Lezione(
-                2,
-                LocalDate.of(2026, 12, 24),
+        );
+        l1.setLezioneID(1);
+        l1.setData(LocalDate.of(2026, 12, 24));
+        l1.setInsegnante(prof);
+        l1.setStrumento(Strumenti.CHITARRA);
+        lezioni.add(l1);
+
+        Lezione l2 = new Lezione(
                 30,
                 new ArrayList<>(List.of(LocalTime.of(9, 0), LocalTime.of(9, 30))),
                 30.00,
-                insegnanti.getFirst(),
-                Strumenti.CHITARRA,
                 Generi.METAL
-        ));
-        lezioni.add(new Lezione(
-                3,
-                LocalDate.of(2026, 12, 25),
+        );
+        l2.setLezioneID(2);
+        l2.setData(LocalDate.of(2026, 12, 24));
+        l2.setInsegnante(prof);
+        l2.setStrumento(Strumenti.CHITARRA);
+        lezioni.add(l2);
+
+        Lezione l3 = new Lezione(
                 30,
                 new ArrayList<>(List.of(LocalTime.of(9, 0), LocalTime.of(9, 30))),
                 30.00,
-                insegnanti.getFirst(),
-                Strumenti.BATTERIA,
                 Generi.METAL
-        ));
+        );
+        l3.setLezioneID(3);
+        l3.setData(LocalDate.of(2026, 12, 25));
+        l3.setInsegnante(prof);
+        l3.setStrumento(Strumenti.BATTERIA);
+        lezioni.add(l3);
     }
 
     @Override

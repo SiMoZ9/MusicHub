@@ -15,7 +15,7 @@ public class DemoUserDAO implements UserDAO {
         utenti.add(new Studente(1, "mario", "Mario", "Rossi", "1234", List.of(), List.of()));
         utenti.add(new Studente(2, "peppe", "Peppe", "Bianchi", "1234", List.of(), List.of()));
         utenti.add(new Studente(3, "carlo", "Carlo", "Blu", "1234", List.of(), List.of()));
-        utenti.add(new Insegnante(4, "prof", "Luigi", "Verdi", "1234", List.of(), List.of()));
+        utenti.add(new Insegnante(4, "prof", "Luigi", "Verdi", "1234", List.of()));
     }
 
     @Override

@@ -12,15 +12,11 @@ import java.util.Objects;
 public class Studente extends Utente {
     private List<Prenotazione> prenotazioniEffettuate;
 
-    public Studente(Integer userID, String userName, String nome, String cognome,
-                    String passwordHash, List<Strumenti> strumenti, List<Generi> generi) {
-        this(userID, userName, nome, cognome, passwordHash, strumenti, generi, null);
-    }
 
     public Studente(Integer userID, String userName, String nome, String cognome,
-                    String passwordHash, List<Strumenti> strumenti, List<Generi> generi,
+                    String passwordHash, List<Strumenti> strumenti,
                     List<Prenotazione> prenotazioniEffettuate) {
-        super(userID, userName, nome, cognome, passwordHash, strumenti, generi);
+        super(userID, userName, nome, cognome, passwordHash, strumenti);
         this.prenotazioniEffettuate = (prenotazioniEffettuate != null)
                 ? new ArrayList<>(prenotazioniEffettuate)
                 : new ArrayList<>();

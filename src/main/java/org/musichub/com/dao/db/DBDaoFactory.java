@@ -5,21 +5,21 @@ import org.musichub.com.dao.*;
 public class DBDaoFactory extends FactoryDAO {
     @Override
     public LezioniDAO creaLezioniDAO() {
-        return null;
+        return new DBLezioniDAO();
     }
 
     @Override
     public PrenotazioniDAO creaPrenotazioniDAO() {
-        return null;
+        return new DBPrenotazioniDAO();
     }
 
     @Override
     public NotificheDAO creaNotificheDAO() {
-        return null;
+        return new DBNotificheDAO();
     }
 
     @Override
     public UserDAO creaUserDAO() {
-        return null;
+        return new DBUserDAO();
     }
 }

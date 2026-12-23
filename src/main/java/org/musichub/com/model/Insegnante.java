@@ -1,6 +1,5 @@
 package org.musichub.com.model;
 
-import org.musichub.com.enumerator.Generi;
 import org.musichub.com.enumerator.Strumenti;
 import org.musichub.com.enumerator.TipoUtente;
 
@@ -9,22 +8,16 @@ import java.util.Collections;
 import java.util.List;
 
 public class Insegnante extends Utente {
-    private final List<Lezione> lezioniCreate;
+    private final List<Lezione> lezioniCreate = new ArrayList<>();
 
-    // Costruttore per un nuovo insegnante (ancora senza lezioni)
     public Insegnante(Integer userID, String userName, String nome, String cognome,
-                      String passwordHash, List<Strumenti> strumenti, List<Generi> generi) {
-        this(userID, userName, nome, cognome, passwordHash, strumenti, generi, null);
+                      String passwordHash, List<Strumenti> strumenti) {
+        super(userID, userName, nome, cognome, passwordHash, strumenti);
     }
 
-    // Ordine dei parametri corretto: nome, cognome, passwordHash coerenti con Utente
     public Insegnante(Integer userID, String userName, String nome, String cognome,
-                      String passwordHash, List<Strumenti> strumenti, List<Generi> generi,
-                      List<Lezione> lezioniCreate) {
-        super(userID, userName, nome, cognome, passwordHash, strumenti, generi);
-        this.lezioniCreate = (lezioniCreate != null)
-                ? new ArrayList<>(lezioniCreate)
-                : new ArrayList<>();
+                      String passwordHash) {
+        this(userID, userName, nome, cognome, passwordHash, new ArrayList<>());
     }
 
     @Override
@@ -49,6 +42,5 @@ public class Insegnante extends Utente {
                 && p.getLezione().getInsegnante() != null
                 && this.userID != null
                 && this.userID.equals(p.getLezione().getInsegnante().getUserID());
-
     }
 }

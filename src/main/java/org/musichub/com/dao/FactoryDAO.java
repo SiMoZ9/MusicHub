@@ -3,7 +3,9 @@ package org.musichub.com.dao;
 import org.musichub.com.dao.db.DBDaoFactory;
 import org.musichub.com.dao.demo.DemoDAOFactory;
 import org.musichub.com.dao.filesystem.FileSystemDAOFactory;
+import org.musichub.com.eccezioni.DBNonRaggiungibile;
 import org.musichub.com.enumerator.ModalitaPrersistenza;
+import org.musichub.com.utils.DBConnection;
 
 public abstract class FactoryDAO {
 
@@ -30,7 +32,7 @@ public abstract class FactoryDAO {
         }
     }
 
-    public static void configura(ModalitaPrersistenza modalita) {
+    public static void configura(ModalitaPrersistenza modalita) throws DBNonRaggiungibile {
         if (modalita == null) {
             throw new IllegalArgumentException("Modalità di persistenza non valida.");
         }
@@ -38,6 +40,10 @@ public abstract class FactoryDAO {
             throw new IllegalStateException("FactoryDAO già configurata con modalità: " + modalitaConfigurata);
         }
         modalitaConfigurata = modalita;
+
+        if (modalita == ModalitaPrersistenza.DB) {
+            DBConnection.getConnection();
+        }
     }
 
     public static FactoryDAO getInstance() {

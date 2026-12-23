@@ -10,6 +10,7 @@ import org.musichub.com.utils.GestoreSessione;
 
 public class LoginController {
     public UserBean auth(LoginBean loginBean) {
+
         if (loginBean == null) {
             throw new CredenzialiNonValide("Dati mancanti");
         }

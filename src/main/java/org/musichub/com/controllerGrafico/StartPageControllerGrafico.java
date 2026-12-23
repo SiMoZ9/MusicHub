@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.musichub.com.FxmlLoader;
 import org.musichub.com.dao.FactoryDAO;
+import org.musichub.com.eccezioni.DBNonRaggiungibile;
 import org.musichub.com.enumerator.ModalitaGUI;
 import org.musichub.com.enumerator.ModalitaPrersistenza;
 import org.musichub.com.utils.ModalitaUI;
@@ -52,7 +53,7 @@ public class StartPageControllerGrafico {
     }
 
     @FXML
-    private void onConfermaClick(){
+    private void onConfermaClick() throws DBNonRaggiungibile {
         if ( modalitaPersistenza.getSelectedToggle() == null || modalitaGUI.getSelectedToggle() == null) {
             return;
         }

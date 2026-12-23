@@ -19,16 +19,13 @@ public class Lezione {
     private Strumenti strumento;
     private final Generi genere;
 
-    public Lezione(Integer lezioneID, LocalDate data, Integer durata, List<LocalTime> orariDisponibili, Double costo, Insegnante insegnante, Strumenti strumento, Generi genere) {
-        this.lezioneID = lezioneID;
-        this.data = data;
+    public Lezione(Integer durata, List<LocalTime> orariDisponibili, Double costo, Generi genere) {
         this.durata = durata;
         this.orariDisponibili = orariDisponibili;
         this.costo = costo;
-        this.insegnante = insegnante;
-        this.strumento = strumento;
         this.genere = genere;
     }
+
 
     public Integer getLezioneID() {
         return lezioneID;
