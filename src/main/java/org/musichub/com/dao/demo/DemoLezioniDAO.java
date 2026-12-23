@@ -30,7 +30,7 @@ public class DemoLezioniDAO implements LezioniDAO {
                 30.00,
                 insegnanti.getFirst(),
                 Strumenti.CHITARRA,
-                Generi.Metal
+                Generi.METAL
         ));
         lezioni.add(new Lezione(
                 2,
@@ -40,7 +40,7 @@ public class DemoLezioniDAO implements LezioniDAO {
                 30.00,
                 insegnanti.getFirst(),
                 Strumenti.CHITARRA,
-                Generi.Metal
+                Generi.METAL
         ));
         lezioni.add(new Lezione(
                 3,
@@ -50,7 +50,7 @@ public class DemoLezioniDAO implements LezioniDAO {
                 30.00,
                 insegnanti.getFirst(),
                 Strumenti.BATTERIA,
-                Generi.Metal
+                Generi.METAL
         ));
     }
 
