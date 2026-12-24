@@ -1,7 +1,6 @@
 package org.musichub.com.bean;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 
 public class PagamentoBean {
     private String numeroCarta;

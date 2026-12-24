@@ -107,7 +107,7 @@
                               <Insets bottom="10.0" />
                            </VBox.margin>
                         </ComboBox>
-                        <Button fx:id="pagamento" mnemonicParsing="false" onAction="#VaiAlPAgamento" prefHeight="26.0" prefWidth="181.0" style="-fx-background-color: #7d1b24;" text="Vai al pagamento" textFill="WHITE" />
+                        <Button fx:id="pagamento" mnemonicParsing="false" onAction="#vaiAlPAgamento" prefHeight="26.0" prefWidth="181.0" style="-fx-background-color: #7d1b24;" text="Vai al pagamento" textFill="WHITE" />
                      </children>
                   </VBox>
                </children>

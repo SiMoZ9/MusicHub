@@ -72,7 +72,7 @@ public class PrenotaControllerGrafico {
     }
 
     @FXML
-    private void VaiAlPAgamento() {
+    private void vaiAlPAgamento() {
         LocalTime orarioScelto = orari.getValue();
         if (lezioneBean == null || orarioScelto == null) {
             throw new SelezioneNonValida("Selezione non valida");

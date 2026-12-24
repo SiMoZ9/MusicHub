@@ -23,11 +23,11 @@
    <center>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <RadioButton layoutX="177.0" layoutY="109.0" mnemonicParsing="false" text="Demo" fx:id="DEMO" />
-            <RadioButton layoutX="177.0" layoutY="137.0" mnemonicParsing="false" text="FileSystem" fx:id="FILESYSTEM"/>
-            <RadioButton layoutX="177.0" layoutY="164.0" mnemonicParsing="false" text="DB" fx:id="DBMS"/>
-            <RadioButton layoutX="379.0" layoutY="123.0" mnemonicParsing="false" text="Colori" fx:id="Colori"/>
-            <RadioButton layoutX="379.0" layoutY="150.0" mnemonicParsing="false" text="Bianco e nero" fx:id="BiancoNero"/>
+            <RadioButton layoutX="177.0" layoutY="109.0" mnemonicParsing="false" text="Demo" fx:id="demo" />
+            <RadioButton layoutX="177.0" layoutY="137.0" mnemonicParsing="false" text="FileSystem" fx:id="filesystem"/>
+            <RadioButton layoutX="177.0" layoutY="164.0" mnemonicParsing="false" text="DB" fx:id="dbms"/>
+            <RadioButton layoutX="379.0" layoutY="123.0" mnemonicParsing="false" text="Colori" fx:id="colori"/>
+            <RadioButton layoutX="379.0" layoutY="150.0" mnemonicParsing="false" text="Bianco e nero" fx:id="biancoNero"/>
             <Text layoutX="174.0" layoutY="93.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Persistenza" />
             <Text layoutX="396.0" layoutY="93.0" strokeType="OUTSIDE" strokeWidth="0.0" text="GUI" />
             <Button layoutX="169.0" layoutY="238.0" mnemonicParsing="false" prefHeight="52.0" prefWidth="262.0" onAction="#onConfermaClick" style="-fx-background-color: #7d1b24;" text="Inizia" textFill="WHITE">

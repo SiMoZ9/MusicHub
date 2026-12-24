@@ -4,8 +4,7 @@ package org.musichub.com.controllerGrafico;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.musichub.com.FxmlLoader;
-import org.musichub.com.dao.FactoryDAO;
-import org.musichub.com.eccezioni.DBNonRaggiungibile;
+import org.musichub.com.controller.StartPageController;
 import org.musichub.com.enumerator.ModalitaGUI;
 import org.musichub.com.enumerator.ModalitaPrersistenza;
 import org.musichub.com.utils.ModalitaUI;
@@ -13,47 +12,49 @@ import org.musichub.com.utils.ModalitaUI;
 
 public class StartPageControllerGrafico {
 
-    @FXML
-    private RadioButton DEMO;
 
     @FXML
-    private RadioButton FILESYSTEM;
+    private RadioButton demo;
 
     @FXML
-    private RadioButton DBMS;
+    private RadioButton filesystem;
 
     @FXML
-    private RadioButton Colori;
+    private RadioButton dbms;
 
     @FXML
-    private RadioButton BiancoNero;
+    private RadioButton colori;
+
+    @FXML
+    private RadioButton biancoNero;
 
     private final ToggleGroup modalitaPersistenza = new ToggleGroup();
     private final ToggleGroup modalitaGUI = new ToggleGroup();
+    private final StartPageController controller = new StartPageController();
 
     @FXML
     public void initialize() {
-        DEMO.setToggleGroup(modalitaPersistenza);
-        DEMO.setUserData(ModalitaPrersistenza.DEMO);
+        demo.setToggleGroup(modalitaPersistenza);
+        demo.setUserData(ModalitaPrersistenza.DEMO);
 
-        FILESYSTEM.setToggleGroup(modalitaPersistenza);
-        FILESYSTEM.setUserData(ModalitaPrersistenza.FILESYSTEM);
+        filesystem.setToggleGroup(modalitaPersistenza);
+        filesystem.setUserData(ModalitaPrersistenza.FILESYSTEM);
 
-        DBMS.setToggleGroup(modalitaPersistenza);
-        DBMS.setUserData(ModalitaPrersistenza.DB);
+        dbms.setToggleGroup(modalitaPersistenza);
+        dbms.setUserData(ModalitaPrersistenza.DB);
 
 
-        Colori.setToggleGroup(modalitaGUI);
-        Colori.setUserData(ModalitaGUI.COLORI);
+        colori.setToggleGroup(modalitaGUI);
+        colori.setUserData(ModalitaGUI.COLORI);
 
-        BiancoNero.setToggleGroup(modalitaGUI);
-        BiancoNero.setUserData(ModalitaGUI.BIANCONERO);
+        biancoNero.setToggleGroup(modalitaGUI);
+        biancoNero.setUserData(ModalitaGUI.BIANCONERO);
 
 
     }
-
+    
     @FXML
-    private void onConfermaClick() throws DBNonRaggiungibile {
+    private void onConfermaClick() {
         if ( modalitaPersistenza.getSelectedToggle() == null || modalitaGUI.getSelectedToggle() == null) {
             return;
         }
@@ -61,8 +62,7 @@ public class StartPageControllerGrafico {
         ModalitaPrersistenza persistenzaScelta = (ModalitaPrersistenza) modalitaPersistenza.getSelectedToggle().getUserData();
         ModalitaGUI guiScelta = (ModalitaGUI) modalitaGUI.getSelectedToggle().getUserData();
 
-        FactoryDAO.configura(persistenzaScelta);
-        System.out.println(FactoryDAO.getInstance());
+        controller.configuraPersistenza(persistenzaScelta);
 
         if (guiScelta == ModalitaGUI.BIANCONERO) {
             ModalitaUI.setModalita(ModalitaGUI.BIANCONERO);
