@@ -147,7 +147,7 @@ public class PrenotaLezioniController {
         Prenotazione nuovaPrenotazione = new Prenotazione(studente, lezione, orarioScelto, data);
         prenotazioniDAO.salvaPrenotazione(nuovaPrenotazione);
         lezione.prenotaOrario(orarioScelto);
-        studente.setPrenotazione(nuovaPrenotazione);
+        studente.setPrenotazioni(nuovaPrenotazione);
     }
 
     private LezioneBean convertiLezioneBean(Lezione lezione, List<LocalTime> orariValidi) {

@@ -1,6 +1,5 @@
 package org.musichub.com.model;
 
-import org.musichub.com.enumerator.Generi;
 import org.musichub.com.enumerator.Strumenti;
 import org.musichub.com.enumerator.TipoUtente;
 
@@ -10,14 +9,14 @@ import java.util.List;
 import java.util.Objects;
 
 public class Studente extends Utente {
-    private List<Prenotazione> prenotazioniEffettuate;
+    private final List<Prenotazione> prenotazioni;
 
 
     public Studente(Integer userID, String userName, String nome, String cognome,
                     String passwordHash, List<Strumenti> strumenti,
                     List<Prenotazione> prenotazioniEffettuate) {
         super(userID, userName, nome, cognome, passwordHash, strumenti);
-        this.prenotazioniEffettuate = (prenotazioniEffettuate != null)
+        this.prenotazioni = (prenotazioniEffettuate != null)
                 ? new ArrayList<>(prenotazioniEffettuate)
                 : new ArrayList<>();
     }
@@ -28,10 +27,11 @@ public class Studente extends Utente {
     }
 
     public List<Prenotazione> getPrenotazioniEffettuate() {
-        return Collections.unmodifiableList(prenotazioniEffettuate);
+        return Collections.unmodifiableList(prenotazioni);
     }
 
-    public void setPrenotazione(Prenotazione prenotazione) {
+
+    public void setPrenotazioni(Prenotazione prenotazione) {
         if (prenotazione == null) {
             throw new IllegalArgumentException("La prenotazione non può essere nulla.");
         }
@@ -39,7 +39,7 @@ public class Studente extends Utente {
             throw new IllegalArgumentException("La prenotazione appartiene a un altro studente.");
         }
         if (!contienePrenotazione(prenotazione)) {
-            this.prenotazioniEffettuate.add(prenotazione);
+            this.prenotazioni.add(prenotazione);
         }
     }
 
@@ -53,7 +53,7 @@ public class Studente extends Utente {
     }
 
     private boolean contienePrenotazione(Prenotazione candidata) {
-        for (Prenotazione p : prenotazioniEffettuate) {
+        for (Prenotazione p : prenotazioni) {
             if (p == candidata) {
                 return true;
             }

@@ -1,6 +1,5 @@
 package org.musichub.com.model;
 
-import org.musichub.com.enumerator.Generi;
 import org.musichub.com.enumerator.Strumenti;
 import org.musichub.com.enumerator.TipoUtente;
 
