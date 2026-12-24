@@ -8,6 +8,7 @@ import org.musichub.com.model.Insegnante;
 import org.musichub.com.model.Lezione;
 import org.musichub.com.utils.DBConnection;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -19,17 +20,23 @@ import java.util.List;
 
 public class DBLezioniDAO implements LezioniDAO {
 
+    private static final String BASE_SELECT =
+            "SELECT l.id, l.data, l.durata, l.costo, l.strumento, l.genere, " +
+                    "u.id AS ins_id, u.username, u.nome, u.cognome, u.password_hash " +
+                    "FROM lezioni l " +
+                    "JOIN utenti u ON l.insegnante_id = u.id ";
+
     private static final String CERCA_LEZIONI_QUERY =
-            "SELECT id, data, durata, costo, strumento, genere, insegnante_id FROM lezioni WHERE data = ? AND strumento = ? AND genere = ?";
+            BASE_SELECT + "WHERE l.data = ? AND l.strumento = ? AND l.genere = ?";
 
     private static final String CERCA_LEZIONE_PER_ID_QUERY =
-            "SELECT id, data, durata, costo, strumento, genere, insegnante_id FROM lezioni WHERE id = ?";
-
-    private static final String CERCA_INSEGNANTE_QUERY =
-            "SELECT id, username, nome, cognome, password_hash FROM utenti WHERE id = ?";
+            BASE_SELECT + "WHERE l.id = ?";
 
     private static final String ORARI_LEZIONE_QUERY =
-            "SELECT orario FROM lezione_orari_disponibili WHERE lezione_id = ? ORDER BY orario ASC";
+            "SELECT orario " +
+                    "FROM lezione_orari_disponibili " +
+                    "WHERE lezione_id = ? " +
+                    "ORDER BY orario ASC";
 
     @Override
     public List<Lezione> cercaLezione(LocalDate data, Strumenti strumento, Generi genere) {
@@ -48,8 +55,12 @@ public class DBLezioniDAO implements LezioniDAO {
             while (rs.next()) {
                 lezioni.add(costruisciLezione(rs));
             }
-        } catch (SQLException | DBNonRaggiungibile e) {
+        } catch (SQLException | DBNonRaggiungibile | IOException e) {
             throw new RuntimeException("Errore durante la ricerca delle lezioni sul database", e);
+        }
+
+        for (Lezione lezione : lezioni) {
+            lezione.getOrariDisponibili().addAll(caricaOrariDisponibili(lezione.getLezioneID()));
         }
 
         return lezioni;
@@ -61,60 +72,49 @@ public class DBLezioniDAO implements LezioniDAO {
             return null;
         }
 
+        Lezione lezione = null;
+
         try (PreparedStatement ps = getConnection().prepareStatement(CERCA_LEZIONE_PER_ID_QUERY)) {
             ps.setInt(1, lezioneId);
 
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                return costruisciLezione(rs);
+                lezione = costruisciLezione(rs);
             }
-        } catch (SQLException | DBNonRaggiungibile e) {
+        } catch (SQLException | DBNonRaggiungibile | IOException e) {
             throw new RuntimeException("Errore durante il recupero della lezione per ID sul database", e);
         }
 
-        return null;
+        if (lezione != null) {
+            lezione.getOrariDisponibili().addAll(caricaOrariDisponibili(lezione.getLezioneID()));
+        }
+
+        return lezione;
     }
 
     private Lezione costruisciLezione(ResultSet rs) throws SQLException {
-        int lezioneId = rs.getInt("id");
-        Insegnante insegnante = caricaInsegnante(rs.getInt("insegnante_id"));
-        List<LocalTime> orari = caricaOrariDisponibili(lezioneId);
+        Insegnante insegnante = new Insegnante(
+                rs.getInt("ins_id"),
+                rs.getString("username"),
+                rs.getString("nome"),
+                rs.getString("cognome"),
+                rs.getString("password_hash"),
+                new ArrayList<>()
+        );
 
         Lezione lezione = new Lezione(
                 rs.getInt("durata"),
-                orari,
+                new ArrayList<>(),
                 rs.getDouble("costo"),
                 Generi.valueOf(rs.getString("genere"))
         );
 
-        lezione.setLezioneID(lezioneId);
+        lezione.setLezioneID(rs.getInt("id"));
         lezione.setData(rs.getObject("data", LocalDate.class));
         lezione.setInsegnante(insegnante);
         lezione.setStrumento(Strumenti.valueOf(rs.getString("strumento")));
 
         return lezione;
-    }
-
-    private Insegnante caricaInsegnante(int insegnanteId) {
-        try (PreparedStatement ps = getConnection().prepareStatement(CERCA_INSEGNANTE_QUERY)) {
-            ps.setInt(1, insegnanteId);
-
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                return new Insegnante(
-                        rs.getInt("id"),
-                        rs.getString("username"),
-                        rs.getString("nome"),
-                        rs.getString("cognome"),
-                        rs.getString("password_hash"),
-                        new ArrayList<>()
-                );
-            }
-        } catch (SQLException | DBNonRaggiungibile e) {
-            throw new RuntimeException("Errore durante il caricamento dell'insegnante", e);
-        }
-
-        return null;
     }
 
     private List<LocalTime> caricaOrariDisponibili(int lezioneId) {
@@ -130,14 +130,15 @@ public class DBLezioniDAO implements LezioniDAO {
                     orari.add(orario);
                 }
             }
-        } catch (SQLException | DBNonRaggiungibile e) {
+        } catch (SQLException | DBNonRaggiungibile | IOException e) {
             throw new RuntimeException("Errore durante il caricamento degli orari disponibili", e);
         }
 
         return orari;
     }
 
-    private Connection getConnection() throws DBNonRaggiungibile {
+    private Connection getConnection() throws DBNonRaggiungibile, SQLException, IOException {
+        DBConnection.init();
         return DBConnection.getConnection();
     }
 }

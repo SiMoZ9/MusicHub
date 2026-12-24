@@ -19,10 +19,14 @@ import java.util.List;
 public class DBUserDAO implements UserDAO {
 
     private static final String LOGIN_QUERY =
-            "SELECT id, username, nome, cognome, password_hash, tipo FROM utenti WHERE username = ? AND password_hash = ?";
+            "SELECT id, username, nome, cognome, password_hash, tipo " +
+                    "FROM utenti " +
+                    "WHERE username = ? AND password_hash = ?";
 
     private static final String STRUMENTI_UTENTE_QUERY =
-            "SELECT strumento FROM utente_strumenti WHERE utente_id = ?";
+            "SELECT strumento " +
+                    "FROM utente_strumenti " +
+                    "WHERE utente_id = ?";
 
     @Override
     public Utente login(String username, String password) {
@@ -47,7 +51,7 @@ public class DBUserDAO implements UserDAO {
             cognome = rs.getString("cognome");
             passHash = rs.getString("password_hash");
             tipo = TipoUtente.valueOf(rs.getString("tipo"));
-        } catch (SQLException | DBNonRaggiungibile e) {
+        } catch (SQLException e) {
             throw new RuntimeException("Errore durante il login sul database", e);
         }
 
@@ -73,14 +77,14 @@ public class DBUserDAO implements UserDAO {
             while (rs.next()) {
                 strumenti.add(Strumenti.valueOf(rs.getString("strumento")));
             }
-        } catch (SQLException | DBNonRaggiungibile e) {
+        } catch (SQLException  e) {
             throw new RuntimeException("Errore durante il caricamento degli strumenti", e);
         }
 
         return strumenti;
     }
 
-    private Connection getConnection() throws DBNonRaggiungibile {
+    private Connection getConnection() {
         return DBConnection.getConnection();
     }
 }

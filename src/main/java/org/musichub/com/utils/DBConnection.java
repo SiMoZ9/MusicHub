@@ -16,33 +16,24 @@ public class DBConnection {
     private DBConnection() {
     }
 
-    public static synchronized Connection getConnection() throws DBNonRaggiungibile {
-        try {
-            if (connection == null || connection.isClosed()) {
-                try (InputStream input = new FileInputStream("src/main/jdbc/db.properties")) {
-                    Properties properties = new Properties();
-                    properties.load(input);
+    public static void init() throws SQLException, IOException, DBNonRaggiungibile {
+        try (InputStream dbProp = new FileInputStream("src/main/jdbc/db.properties")) {
+            Properties props = new Properties();
 
-                    String url = properties.getProperty("CONNECTION_URL");
-                    String user = properties.getProperty("LOGIN_USER");
-                    String pass = properties.getProperty("LOGIN_PASS");
+            props.load(dbProp);
 
-                    connection = DriverManager.getConnection(url, user, pass);
-                }
-            }
-            return connection;
+            connection = DriverManager.getConnection(
+                    props.getProperty("URL"),
+                    props.getProperty("LOGIN_USER"),
+                    props.getProperty("LOGIN_PASS")
+            );
+
         } catch (IOException | SQLException e) {
-            throw new DBNonRaggiungibile("Database non raggiungibile", e);
+            throw new DBNonRaggiungibile("DB non raggiungibile", e);
         }
     }
 
-    public static synchronized void closeConnection() {
-        try {
-            if (connection != null && !connection.isClosed()) {
-                connection.close();
-                connection = null;
-            }
-        } catch (SQLException e) {
-        }
+    public static Connection getConnection() {
+        return connection;
     }
 }

@@ -4,6 +4,10 @@ import org.musichub.com.dao.FactoryDAO;
 import org.musichub.com.eccezioni.ConfigurazionePersistenzaException;
 import org.musichub.com.eccezioni.DBNonRaggiungibile;
 import org.musichub.com.enumerator.ModalitaPrersistenza;
+import org.musichub.com.utils.DBConnection;
+
+import java.io.IOException;
+import java.sql.SQLException;
 
 public class StartPageController {
     public void configuraPersistenza(ModalitaPrersistenza modalita) throws ConfigurazionePersistenzaException {
@@ -12,9 +16,11 @@ public class StartPageController {
         }
 
         try {
+            if (modalita == ModalitaPrersistenza.DB)
+                DBConnection.init();
             FactoryDAO.configura(modalita);
-        } catch (DBNonRaggiungibile _) {
-            throw new ConfigurazionePersistenzaException("Impossibile inizializzare la modalità " + modalita + ": database non raggiungibile.");
+        }  catch (SQLException | DBNonRaggiungibile | IOException e) {
+            throw new ConfigurazionePersistenzaException("Errore", e);
         }
     }
 }
