@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/procedure.sql" value="230f58b2-f1cd-453b-878f-fd1c493c1e67" />
     <file url="file://$PROJECT_DIR$/src/main/java/org/musichub/com/dao/db/DBUserDAO.java" value="230f58b2-f1cd-453b-878f-fd1c493c1e67" />
   </component>
 </project>
