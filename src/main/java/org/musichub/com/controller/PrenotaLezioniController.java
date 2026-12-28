@@ -1,11 +1,9 @@
 package org.musichub.com.controller;
 
-import org.musichub.com.bean.FiltriBean;
-import org.musichub.com.bean.LezioneBean;
-import org.musichub.com.bean.PagamentoBean;
-import org.musichub.com.bean.PrenotazioneBean;
+import org.musichub.com.bean.*;
 import org.musichub.com.dao.FactoryDAO;
 import org.musichub.com.dao.LezioniDAO;
+import org.musichub.com.dao.NotificheDAO;
 import org.musichub.com.dao.PrenotazioniDAO;
 import org.musichub.com.model.*;
 import org.musichub.com.utils.GestoreSessione;
@@ -131,6 +129,22 @@ public class PrenotaLezioniController {
         return prenotazioniBean;
     }
 
+    public List<NotificheBean> getNotifiche() {
+        Utente utente = GestoreSessione.getInstance().getUtente();
+        if (utente == null || utente.getUserID() == null) {
+            return new ArrayList<>();
+        }
+
+        List<Notifica> notifiche = getNotificheDAO().caricaNotifiche(utente.getUserID());
+        List<NotificheBean> notificheBean = new ArrayList<>();
+
+        for (Notifica n: notifiche) {
+            notificheBean.add(convertiNotificheBean(n));
+        }
+
+        return notificheBean;
+    }
+
     // ============================ METODI PRIVATI ==========================================
 
     private boolean eseguiPagamento(Pagamento pagamento, PagamentoBean datiCarta) {
@@ -148,6 +162,11 @@ public class PrenotaLezioniController {
         prenotazioniDAO.salvaPrenotazione(nuovaPrenotazione);
         lezione.prenotaOrario(orarioScelto);
         studente.setPrenotazioni(nuovaPrenotazione);
+
+        NotificheDAO notificheDAO = FactoryDAO.getInstance().creaNotificheDAO();
+        notificheDAO.salvaNotifica(
+                new Notifica(lezione.getInsegnante(), "Nuova prenotazione", LocalDate.now(ZONA_ITALIA))
+        );
     }
 
     private LezioneBean convertiLezioneBean(Lezione lezione, List<LocalTime> orariValidi) {
@@ -179,6 +198,15 @@ public class PrenotaLezioniController {
         return bean;
     }
 
+    private NotificheBean convertiNotificheBean(Notifica notifica) {
+        NotificheBean bean = new NotificheBean();
+
+        bean.setNotificheID(notifica.getNotificaID());
+        bean.setDestinatario(notifica.getDestinatario().getUserName());
+        bean.setMessaggio(notifica.getMessaggio());
+        return bean;
+    }
+
     private boolean verificaLezionePrenotata(Studente studente, Integer lezioneID) {
         if (studente == null || lezioneID == null) {
             return false;
@@ -197,6 +225,7 @@ public class PrenotaLezioniController {
         return false;
     }
 
+
     private LezioniDAO getLezioniDAO() {
         LezioniDAO lezioniDAO = FactoryDAO.getInstance().creaLezioniDAO();
         if (lezioniDAO == null) {
@@ -211,5 +240,14 @@ public class PrenotaLezioniController {
             throw new IllegalStateException("Impossibile creare la PrenotazioniDAO.");
         }
         return prenotazioniDAO;
+    }
+
+    private NotificheDAO getNotificheDAO() {
+        NotificheDAO notificheDAO = FactoryDAO.getInstance().creaNotificheDAO();
+        if (notificheDAO == null) {
+            throw new IllegalStateException("Impossibile");
+        }
+
+        return notificheDAO;
     }
 }

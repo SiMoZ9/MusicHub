@@ -4,9 +4,12 @@ import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.MenuButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.musichub.com.FxmlLoader;
+import org.musichub.com.bean.NotificheBean;
 import org.musichub.com.bean.PrenotazioneBean;
 import org.musichub.com.controller.LoginController;
 import org.musichub.com.controller.PrenotaLezioniController;
@@ -24,6 +27,12 @@ public class HomePageControllerGrafico {
 
     @FXML
     private VBox prenotazioniAttive;
+
+    @FXML
+    private MenuButton notifiche;
+
+    @FXML
+    private ListView listaNotifiche;
 
     private final PrenotaLezioniController controller = new PrenotaLezioniController();
 
@@ -78,6 +87,13 @@ public class HomePageControllerGrafico {
         return riga;
     }
 
+    @FXML
+    public void mostraNotifiche() {
+        List<NotificheBean> notifche = controller.getNotifiche();
+        for (NotificheBean n: notifche) {
+            listaNotifiche.getItems().add(n.getMessaggio());
+        }
+    }
 
     @FXML
     public void onPrenotaLezioneClick() {
