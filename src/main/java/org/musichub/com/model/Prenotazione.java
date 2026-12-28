@@ -28,6 +28,7 @@ public class Prenotazione {
         this.lezione = lezione;
         this.orarioScelto = orarioScelto;
         this.dataPrenotazione = data;
+        this.statoPrenotazione = StatoPrenotazione.IN_ATTESA;
     }
 
     public void setDataPrenotazione(LocalDate dataPrenotazione) {
@@ -72,8 +73,10 @@ public class Prenotazione {
 
 
     public void conferma() {
-        if (statoPrenotazione != StatoPrenotazione.IN_ATTESA) {
-            throw new IllegalStateException("No");
+        if (this.statoPrenotazione != StatoPrenotazione.IN_ATTESA) {
+            throw new IllegalStateException(
+                    "Impossibile confermare la prenotazione #" + this.prenotazioneID
+                            + ": stato attuale = " + this.statoPrenotazione);
         }
         this.statoPrenotazione = StatoPrenotazione.CONFERMATA;
     }

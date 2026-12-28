@@ -18,7 +18,7 @@ public class DemoLezioniDAO implements LezioniDAO {
 
     static {
         Insegnante prof = new Insegnante(
-                2, "prof", "Luigi", "Verdi", "1234",
+                4, "prof", "Luigi", "Verdi", "1234",
                 new ArrayList<>()
         );
         insegnanti.add(prof);
@@ -30,7 +30,7 @@ public class DemoLezioniDAO implements LezioniDAO {
                 Generi.METAL
         );
         l1.setLezioneID(1);
-        l1.setData(LocalDate.of(2026, 12, 24));
+        l1.setData(LocalDate.of(2027, 1, 2));
         l1.setInsegnante(prof);
         l1.setStrumento(Strumenti.CHITARRA);
         lezioni.add(l1);
@@ -42,7 +42,7 @@ public class DemoLezioniDAO implements LezioniDAO {
                 Generi.METAL
         );
         l2.setLezioneID(2);
-        l2.setData(LocalDate.of(2026, 12, 24));
+        l2.setData(LocalDate.of(2026, 12, 30));
         l2.setInsegnante(prof);
         l2.setStrumento(Strumenti.CHITARRA);
         lezioni.add(l2);

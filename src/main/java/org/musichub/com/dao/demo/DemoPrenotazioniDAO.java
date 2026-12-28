@@ -1,7 +1,6 @@
 package org.musichub.com.dao.demo;
 
 import org.musichub.com.dao.PrenotazioniDAO;
-import org.musichub.com.enumerator.StatoPrenotazione;
 import org.musichub.com.model.Prenotazione;
 
 import java.util.ArrayList;
@@ -10,7 +9,7 @@ import java.util.List;
 public class DemoPrenotazioniDAO implements PrenotazioniDAO {
 
     private static final List<Prenotazione> prenotazioni = new ArrayList<>();
-    private Integer counterID = 1;
+    private static Integer counterID = 1;
 
     @Override
     public List<Prenotazione> cercaPrenotazioni(Integer userID) {
@@ -31,10 +30,24 @@ public class DemoPrenotazioniDAO implements PrenotazioniDAO {
 
     @Override
     public void salvaPrenotazione(Prenotazione prenotazione) {
+        if (prenotazione == null) {
+            throw new IllegalArgumentException("Impossibile salvare una prenotazione nulla");
+        }
+
         if (prenotazione.getPrenotazioneID() == null) {
-            prenotazione.setStatoPrenotazione(StatoPrenotazione.IN_ATTESA);
             prenotazione.setPrenotazioneID(counterID++);
             prenotazioni.add(prenotazione);
+        } else {
+            for (int i = 0; i < prenotazioni.size(); i++) {
+                Prenotazione corrente = prenotazioni.get(i);
+                if (corrente != null
+                        && prenotazione.getPrenotazioneID().equals(corrente.getPrenotazioneID())) {
+                    prenotazioni.set(i, prenotazione);
+                    return;
+                }
+            }
+            throw new IllegalStateException(
+                    "Nessuna prenotazione trovata con ID " + prenotazione.getPrenotazioneID());
         }
     }
 }

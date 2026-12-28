@@ -16,7 +16,7 @@ public class DemoDAOFactory extends FactoryDAO  {
 
     @Override
     public NotificheDAO creaNotificheDAO() {
-        return null;
+        return new DemoNotificheDAO();
     }
 
     @Override

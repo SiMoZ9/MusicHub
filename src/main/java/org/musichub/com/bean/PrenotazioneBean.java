@@ -13,6 +13,7 @@ public class PrenotazioneBean {
     private LocalDate data;
     private LocalTime ora;
     private String insegnante;
+    private String studente;
 
     public LocalTime getOra() {
         return ora;
@@ -60,5 +61,13 @@ public class PrenotazioneBean {
 
     public void setInsegnante(String insegnante) {
         this.insegnante = insegnante;
+    }
+
+    public String getStudente() {
+        return studente;
+    }
+
+    public void setStudente(String studente) {
+        this.studente = studente;
     }
 }

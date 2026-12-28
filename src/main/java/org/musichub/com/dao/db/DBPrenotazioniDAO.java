@@ -30,10 +30,15 @@ public class DBPrenotazioniDAO implements PrenotazioniDAO {
             "SELECT id, username, nome, cognome, password_hash FROM utenti WHERE id = ?";
 
     private static final String SALVA_PRENOTAZIONE_QUERY =
-            "INSERT INTO prenotazioni (stato, data_prenotazione, orario_scelto, studente_id, lezione_id) VALUES (?, ?, ?, ?, ?)";
+            "INSERT INTO prenotazioni (stato, data_prenotazione, orario_scelto, studente_id, lezione_id) " +
+                    "VALUES (?, ?, ?, ?, ?)";
 
     private static final String RIMUOVI_ORARIO_QUERY =
             "DELETE FROM lezione_orari_disponibili WHERE lezione_id = ? AND orario = ?";
+
+    private static final String AGGIORNA_STATO_PRENOTAZIONE_QUERY =
+            "UPDATE prenotazioni SET stato = ? WHERE id = ?";
+
 
     private final DBLezioniDAO lezioniDAO = new DBLezioniDAO();
 
@@ -60,22 +65,46 @@ public class DBPrenotazioniDAO implements PrenotazioniDAO {
         return prenotazioni;
     }
 
+
     @Override
     public void salvaPrenotazione(Prenotazione prenotazione) {
-        if (prenotazione == null || prenotazione.getStudente() == null || prenotazione.getLezione() == null) {
+        if (prenotazione == null
+                || prenotazione.getStudente() == null
+                || prenotazione.getStudente().getUserID() == null
+                || prenotazione.getLezione() == null
+                || prenotazione.getLezione().getLezioneID() == null) {
             throw new IllegalArgumentException("Prenotazione non valida");
         }
 
-        StatoPrenotazione stato = prenotazione.getStatoPrenotazione() != null
-                ? prenotazione.getStatoPrenotazione()
-                : StatoPrenotazione.IN_ATTESA;
+        if (prenotazione.getStatoPrenotazione() == null) {
+            throw new IllegalStateException("Stato della prenotazione mancante");
+        }
 
+        // Caso 1: prenotazione già persistita (es. conferma o rifiuto) -> solo UPDATE
+        if (prenotazione.getPrenotazioneID() != null) {
+            try (PreparedStatement ps = getConnection().prepareStatement(AGGIORNA_STATO_PRENOTAZIONE_QUERY)) {
+                ps.setString(1, prenotazione.getStatoPrenotazione().name());
+                ps.setInt(2, prenotazione.getPrenotazioneID());
+
+                if (ps.executeUpdate() == 0) {
+                    throw new IllegalStateException(
+                            "Nessuna prenotazione trovata con ID " + prenotazione.getPrenotazioneID());
+                }
+            } catch (SQLException | DBNonRaggiungibile e) {
+                throw new RuntimeException("Errore durante l'aggiornamento della prenotazione", e);
+            }
+            return;
+        }
+
+        // Caso 2: nuova prenotazione lato studente -> INSERT con tutti e 5 i parametri
         LocalDate dataPrenotazione = prenotazione.getDataPrenotazione() != null
                 ? prenotazione.getDataPrenotazione()
                 : LocalDate.now(ZoneId.of("Europe/Rome"));
 
-        try (PreparedStatement ps = getConnection().prepareStatement(SALVA_PRENOTAZIONE_QUERY, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setString(1, stato.name());
+        try (PreparedStatement ps = getConnection().prepareStatement(
+                SALVA_PRENOTAZIONE_QUERY, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setString(1, prenotazione.getStatoPrenotazione().name());
             ps.setObject(2, dataPrenotazione);
             ps.setObject(3, prenotazione.getOrarioScelto());
             ps.setInt(4, prenotazione.getStudente().getUserID());
@@ -83,18 +112,22 @@ public class DBPrenotazioniDAO implements PrenotazioniDAO {
 
             ps.executeUpdate();
 
-            ResultSet generatedKeys = ps.getGeneratedKeys();
-            if (generatedKeys.next()) {
-                prenotazione.setPrenotazioneID(generatedKeys.getInt(1));
+            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    prenotazione.setPrenotazioneID(generatedKeys.getInt(1));
+                }
             }
         } catch (SQLException | DBNonRaggiungibile e) {
             throw new RuntimeException("Errore durante il salvataggio della prenotazione", e);
         }
 
         if (prenotazione.getOrarioScelto() != null) {
-            rimuoviOrarioDisponibile(prenotazione.getLezione().getLezioneID(), prenotazione.getOrarioScelto());
+            rimuoviOrarioDisponibile(
+                    prenotazione.getLezione().getLezioneID(),
+                    prenotazione.getOrarioScelto());
         }
     }
+
 
     private Prenotazione costruisciPrenotazione(ResultSet rs) throws SQLException {
         Studente studente = caricaStudente(rs.getInt("studente_id"));
