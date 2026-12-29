@@ -21,6 +21,11 @@ public class Studente extends Utente {
                 : new ArrayList<>();
     }
 
+    public Studente(Integer userID, String userName) {
+        super(userID, userName);
+        this.prenotazioni = new ArrayList<>();
+    }
+
     @Override
     public TipoUtente getTipo() {
         return TipoUtente.STUDENTE;

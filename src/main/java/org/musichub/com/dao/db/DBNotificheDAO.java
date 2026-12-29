@@ -29,7 +29,7 @@ public class DBNotificheDAO implements NotificheDAO {
 
     private static final String CARICA_NOTIFICHE_QUERY =
             "SELECT n.id, n.messaggio, n.data_notifica, " +
-                    "u.id AS dest_id, u.username, u.nome, u.cognome, u.password_hash, u.tipo " +
+                    "u.id AS dest_id, u.username, u.nome, u.cognome, u.tipo " +
                     "FROM notifiche n " +
                     "JOIN utenti u ON n.destinatario_id = u.id " +
                     "WHERE n.destinatario_id = ? " +
@@ -44,7 +44,6 @@ public class DBNotificheDAO implements NotificheDAO {
             throw new IllegalArgumentException("Notifica non valida");
         }
 
-        // Notifica già salvata: non viene reinserita (coerente con DemoNotificheDAO)
         if (notifica.getNotificaID() != null) {
             return;
         }
@@ -83,8 +82,18 @@ public class DBNotificheDAO implements NotificheDAO {
             ps.setInt(1, userID);
 
             try (ResultSet rs = ps.executeQuery()) {
+                Utente destinatario = null;
                 while (rs.next()) {
-                    notifiche.add(costruisciNotifica(rs));
+                    if (destinatario == null) {
+                        destinatario = costruisciDestinatario(rs);
+                    }
+                    Notifica notifica = new Notifica(
+                            destinatario,
+                            rs.getString("messaggio"),
+                            rs.getObject("data_notifica", LocalDate.class)
+                    );
+                    notifica.setNotificaID(rs.getInt("id"));
+                    notifiche.add(notifica);
                 }
             }
         } catch (SQLException | DBNonRaggiungibile e) {
@@ -110,12 +119,11 @@ public class DBNotificheDAO implements NotificheDAO {
         String username = rs.getString("username");
         String nome = rs.getString("nome");
         String cognome = rs.getString("cognome");
-        String passHash = rs.getString("password_hash");
         TipoUtente tipo = TipoUtente.valueOf(rs.getString("tipo"));
 
         return switch (tipo) {
-            case STUDENTE -> new Studente(id, username, nome, cognome, passHash, new ArrayList<>(), new ArrayList<>());
-            case INSEGNANTE -> new Insegnante(id, username, nome, cognome, passHash, new ArrayList<>());
+            case STUDENTE -> new Studente(id, username);
+            case INSEGNANTE -> new Insegnante(id, username, nome, cognome);
         };
     }
 

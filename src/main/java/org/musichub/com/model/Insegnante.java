@@ -20,6 +20,11 @@ public class Insegnante extends Utente {
         this(userID, userName, nome, cognome, passwordHash, new ArrayList<>());
     }
 
+    public Insegnante(Integer userID, String userName, String nome, String cognome) {
+        super(userID, userName);
+    }
+
+
     @Override
     public TipoUtente getTipo() {
         return TipoUtente.INSEGNANTE;

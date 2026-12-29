@@ -24,6 +24,10 @@ public abstract class Utente {
         this.strumenti = (strumenti != null) ? new ArrayList<>(strumenti) : new ArrayList<>();
     }
 
+    protected Utente(Integer userID, String userName) {
+        this(userID, userName, null, null, null, new ArrayList<>());
+    }
+
     public abstract TipoUtente getTipo();
 
     public Integer getUserID() {
