@@ -52,9 +52,6 @@ public class LoginControllerGrafico {
             LoginController loginController = new LoginController();
             UserBean userBean = loginController.auth(loginBean);
 
-            System.out.println(userBean.getUsername());
-            System.out.println(userBean.getTipo());
-
             switch (userBean.getTipo()) {
                 case STUDENTE -> FxmlLoader.setPage("/fxml/HomepageStudent");
                 case INSEGNANTE -> FxmlLoader.setPage("/fxml/HomepageInsegnante");

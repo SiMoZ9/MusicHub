@@ -64,7 +64,6 @@ public class PagamentoControllerGrafico {
 
         try {
             controller.eseguiPrenotazione(pagamentoBean, lezioneBean);
-            System.out.println("Pagamento effettuato");
             FxmlLoader.setPage("/fxml/HomepageStudent");
         } catch (Exception e) {
             erroreLabel.setText(e.getMessage());
