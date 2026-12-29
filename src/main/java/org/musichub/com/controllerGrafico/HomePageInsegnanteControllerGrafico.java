@@ -26,14 +26,15 @@ public class HomePageInsegnanteControllerGrafico {
 
     @FXML
     public void initialize() {
-        caricaPrenotazioniAttive();
+        if (prenotazioniAttive.getChildren().isEmpty())
+            caricaPrenotazioniAttive();
         if (notifiche != null) {
             notifiche.setOnShowing(event -> mostraNotifiche());
         }
         mostraNotifiche();
     }
 
-    public void caricaPrenotazioniAttive() {
+    private void caricaPrenotazioniAttive() {
         prenotazioniAttive.getChildren().clear();
 
         try {
@@ -52,7 +53,6 @@ public class HomePageInsegnanteControllerGrafico {
             prenotazioniAttive.getChildren().add(new Label("Errore nel caricamento delle lezioni"));
         }
     }
-
 
 
     private void confermaClick(PrenotazioneBean p) {

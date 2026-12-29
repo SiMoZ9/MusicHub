@@ -23,19 +23,21 @@ public class HomePageControllerGrafico {
 
     @FXML
     private MenuButton notifiche;
-;
+
 
     private final PrenotaLezioniController controller = new PrenotaLezioniController();
 
     @FXML
     public void initialize() {
-        caricaPrenotazioniAttive();
+        if (prenotazioniAttive.getChildren().isEmpty())
+            caricaPrenotazioniAttive();
         if (notifiche != null) {
             notifiche.setOnShowing(event -> mostraNotifiche());
         }
         mostraNotifiche();
     }
-    public void caricaPrenotazioniAttive() {
+
+    private void caricaPrenotazioniAttive() {
         prenotazioniAttive.getChildren().clear();
 
         try {
