@@ -2,10 +2,7 @@ package org.musichub.com.controllerGrafico;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.MenuButton;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.musichub.com.FxmlLoader;
@@ -39,8 +36,11 @@ public class HomePageControllerGrafico {
     @FXML
     public void initialize() {
         caricaPrenotazioniAttive();
+        if (notifiche != null) {
+            notifiche.setOnShowing(event -> mostraNotifiche());
+        }
+        mostraNotifiche();
     }
-
     public void caricaPrenotazioniAttive() {
         prenotazioniAttive.getChildren().clear();
 
@@ -89,9 +89,24 @@ public class HomePageControllerGrafico {
 
     @FXML
     public void mostraNotifiche() {
-        List<NotificheBean> notifche = controller.getNotifiche();
-        for (NotificheBean n: notifche) {
-            listaNotifiche.getItems().add(n.getMessaggio());
+        notifiche.getItems().clear();
+        try {
+            List<NotificheBean> lista = controller.getNotifiche();
+            if (lista == null || lista.isEmpty()) {
+                MenuItem vuota = new MenuItem("Nessuna notifica.");
+                vuota.setDisable(true);
+                notifiche.getItems().add(vuota);
+                return;
+            }
+            for (NotificheBean n : lista) {
+                if (n != null && n.getMessaggio() != null) {
+                    notifiche.getItems().add(new MenuItem(n.getMessaggio()));
+                }
+            }
+        } catch (DAOException _) {
+            MenuItem errore = new MenuItem("Errore nel caricamento delle notifiche.");
+            errore.setDisable(true);
+            notifiche.getItems().add(errore);
         }
     }
 

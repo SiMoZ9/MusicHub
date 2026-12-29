@@ -6,8 +6,6 @@
     import org.musichub.com.dao.NotificheDAO;
     import org.musichub.com.dao.PrenotazioniDAO;
     import org.musichub.com.model.*;
-    import org.musichub.com.observer.PrenotazioneSubject;
-    import org.musichub.com.observer.PrenotazioneSubjectFactory;
     import org.musichub.com.utils.GestoreSessione;
 
     import java.time.LocalDateTime;
@@ -183,8 +181,6 @@
 
                     prenotazione.conferma();
                     prenotazioniDAO.salvaPrenotazione(prenotazione);
-                    PrenotazioneSubject subject = PrenotazioneSubjectFactory.creaPrenotazioneSubject();
-                    subject.notificaAggiornamentoStato(prenotazione);
 
                     return;
                 }
@@ -210,8 +206,6 @@
             lezione.prenotaOrario(orarioScelto);
             studente.setPrenotazioni(nuovaPrenotazione);
 
-            PrenotazioneSubject subject = PrenotazioneSubjectFactory.creaPrenotazioneSubject();
-            subject.notificaNuovaPrenotazione(nuovaPrenotazione);
         }
 
         private LezioneBean convertiLezioneBean(Lezione lezione, List<LocalTime> orariValidi) {
