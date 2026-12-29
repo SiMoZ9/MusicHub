@@ -183,6 +183,9 @@
 
                     prenotazione.conferma();
                     prenotazioniDAO.salvaPrenotazione(prenotazione);
+                    PrenotazioneSubject subject = PrenotazioneSubjectFactory.creaPrenotazioneSubject();
+                    subject.notificaAggiornamentoStato(prenotazione);
+
                     return;
                 }
             }

@@ -35,6 +35,10 @@ public class HomePageInsegnanteControllerGrafico {
     @FXML
     public void initialize() {
         caricaPrenotazioniAttive();
+        if (notifiche != null) {
+            notifiche.setOnShowing(event -> mostraNotifiche());
+        }
+        mostraNotifiche();
     }
 
     public void caricaPrenotazioniAttive() {
@@ -95,11 +99,27 @@ public class HomePageInsegnanteControllerGrafico {
 
     @FXML
     public void mostraNotifiche() {
-        List<NotificheBean> notifche = controller.getNotifiche();
-        for (NotificheBean n: notifche) {
-            listaNotifiche.getItems().add(n.getMessaggio());
+        notifiche.getItems().clear();
+        try {
+            List<NotificheBean> lista = controller.getNotifiche();
+            if (lista == null || lista.isEmpty()) {
+                MenuItem vuota = new MenuItem("Nessuna notifica.");
+                vuota.setDisable(true);
+                notifiche.getItems().add(vuota);
+                return;
+            }
+            for (NotificheBean n : lista) {
+                if (n != null && n.getMessaggio() != null) {
+                    notifiche.getItems().add(new MenuItem(n.getMessaggio()));
+                }
+            }
+        } catch (DAOException _) {
+            MenuItem errore = new MenuItem("Errore nel caricamento delle notifiche.");
+            errore.setDisable(true);
+            notifiche.getItems().add(errore);
         }
     }
+
 
     @FXML
     public void onLogoutClick() {
