@@ -1,16 +1,18 @@
 package org.musichub.com.controllerGrafico;
 
 import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.musichub.com.FxmlLoader;
+import org.musichub.com.bean.NotificheBean;
 import org.musichub.com.bean.PrenotazioneBean;
 import org.musichub.com.controller.LoginController;
 import org.musichub.com.controller.PrenotaLezioniController;
 import org.musichub.com.eccezioni.DAOException;
-import org.musichub.com.utils.ListePrenotazioniPopolatore;
+import org.musichub.com.utils.CreatoreListaPrenotazioni;
+
+import java.util.List;
 
 public class HomePageInsegnanteControllerGrafico {
 
@@ -27,47 +29,59 @@ public class HomePageInsegnanteControllerGrafico {
         caricaPrenotazioniAttive();
         if (notifiche != null) {
             notifiche.setOnShowing(event -> mostraNotifiche());
-            mostraNotifiche();
         }
+        mostraNotifiche();
     }
 
     public void caricaPrenotazioniAttive() {
+        prenotazioniAttive.getChildren().clear();
+
         try {
-            ListePrenotazioniPopolatore.mostraPrenotazioni(
-                    prenotazioniAttive,
-                    controller.getPrenotazioniAttive(),
-                    PrenotazioneBean::getStudente,
-                    this::creaMenuAzioni
-            );
+            List<PrenotazioneBean> prenotazioni = controller.getPrenotazioniAttive();
+
+            if (prenotazioni == null || prenotazioni.isEmpty()) {
+                prenotazioniAttive.getChildren().add(new Label("Nessuna prenotazione attiva al momento."));
+                return;
+            }
+
+            for (PrenotazioneBean p : prenotazioni) {
+                HBox riga = CreatoreListaPrenotazioni.creaRigaPrenotazioneInsegnante(p, event -> confermaClick(p));
+                prenotazioniAttive.getChildren().add(riga);
+            }
         } catch (DAOException _) {
-            ListePrenotazioniPopolatore.mostraMessaggioPrenotazioni(
-                    prenotazioniAttive,
-                    "Errore nel caricamento delle lezioni"
-            );
+            prenotazioniAttive.getChildren().add(new Label("Errore nel caricamento delle lezioni"));
         }
     }
 
-    private Node creaMenuAzioni(PrenotazioneBean p) {
-        MenuButton btnAzioni = new MenuButton("Azioni");
-        MenuItem conferma = new MenuItem("Conferma");
-        MenuItem annulla = new MenuItem("Annulla");
 
-        conferma.setOnAction(event -> controller.confermaPrenotazione(p));
-        btnAzioni.getItems().addAll(conferma, annulla);
-        return btnAzioni;
+
+    private void confermaClick(PrenotazioneBean p) {
+        controller.confermaPrenotazione(p);
     }
 
     @FXML
     public void mostraNotifiche() {
+        notifiche.getItems().clear();
         try {
-            ListePrenotazioniPopolatore.mostraNotifiche(notifiche, controller.getNotifiche());
+            List<NotificheBean> lista = controller.getNotifiche();
+            if (lista == null || lista.isEmpty()) {
+                MenuItem vuota = new MenuItem("Nessuna notifica.");
+                vuota.setDisable(true);
+                notifiche.getItems().add(vuota);
+                return;
+            }
+            for (NotificheBean n : lista) {
+                if (n != null && n.getMessaggio() != null) {
+                    notifiche.getItems().add(new MenuItem(n.getMessaggio()));
+                }
+            }
         } catch (DAOException _) {
-            ListePrenotazioniPopolatore.mostraNotificaDisabilitata(
-                    notifiche,
-                    "Errore nel caricamento delle notifiche."
-            );
+            MenuItem errore = new MenuItem("Errore nel caricamento delle notifiche.");
+            errore.setDisable(true);
+            notifiche.getItems().add(errore);
         }
     }
+
 
     @FXML
     public void onLogoutClick() {
