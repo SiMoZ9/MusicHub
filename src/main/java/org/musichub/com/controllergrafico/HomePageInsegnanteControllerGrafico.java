@@ -1,4 +1,4 @@
-package org.musichub.com.controllerGrafico;
+package org.musichub.com.controllergrafico;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -10,13 +10,11 @@ import org.musichub.com.bean.PrenotazioneBean;
 import org.musichub.com.controller.LoginController;
 import org.musichub.com.controller.PrenotaLezioniController;
 import org.musichub.com.eccezioni.DAOException;
+import org.musichub.com.utils.CreatoreListaPrenotazioni;
 
 import java.util.List;
 
-import static org.musichub.com.utils.CreatoreListaPrenotazioni.creaRigaPrenotazioneStudente;
-
-public class HomePageControllerGrafico {
-
+public class HomePageInsegnanteControllerGrafico {
 
     @FXML
     private VBox prenotazioniAttive;
@@ -24,13 +22,12 @@ public class HomePageControllerGrafico {
     @FXML
     private MenuButton notifiche;
 
-
     private final PrenotaLezioniController controller = new PrenotaLezioniController();
 
     @FXML
     public void initialize() {
-        if (prenotazioniAttive.getChildren().isEmpty())
-            caricaPrenotazioniAttive();
+
+        caricaPrenotazioniAttive();
         if (notifiche != null) {
             notifiche.setOnShowing(event -> mostraNotifiche());
         }
@@ -49,7 +46,7 @@ public class HomePageControllerGrafico {
             }
 
             for (PrenotazioneBean p : prenotazioni) {
-                HBox riga = creaRigaPrenotazioneStudente(p);
+                HBox riga = CreatoreListaPrenotazioni.creaRigaPrenotazioneInsegnante(p, event -> confermaClick(p));
                 prenotazioniAttive.getChildren().add(riga);
             }
         } catch (DAOException _) {
@@ -58,6 +55,9 @@ public class HomePageControllerGrafico {
     }
 
 
+    private void confermaClick(PrenotazioneBean p) {
+        controller.confermaPrenotazione(p);
+    }
 
     @FXML
     public void mostraNotifiche() {
@@ -65,7 +65,7 @@ public class HomePageControllerGrafico {
         try {
             List<NotificheBean> lista = controller.getNotifiche();
             if (lista == null || lista.isEmpty()) {
-                MenuItem vuota = new MenuItem("Nessuna notifica");
+                MenuItem vuota = new MenuItem("Nessuna notifica.");
                 vuota.setDisable(true);
                 notifiche.getItems().add(vuota);
                 return;
@@ -76,16 +76,12 @@ public class HomePageControllerGrafico {
                 }
             }
         } catch (DAOException _) {
-            MenuItem errore = new MenuItem("Errore nel caricamento delle notifiche");
+            MenuItem errore = new MenuItem("Errore nel caricamento delle notifiche.");
             errore.setDisable(true);
             notifiche.getItems().add(errore);
         }
     }
 
-    @FXML
-    public void onPrenotaLezioneClick() {
-        FxmlLoader.setPage("/fxml/CercaLezione");
-    }
 
     @FXML
     public void onLogoutClick() {

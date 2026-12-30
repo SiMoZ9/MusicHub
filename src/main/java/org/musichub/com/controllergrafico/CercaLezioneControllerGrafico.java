@@ -1,4 +1,4 @@
-package org.musichub.com.controllerGrafico;
+package org.musichub.com.controllergrafico;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
