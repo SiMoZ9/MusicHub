@@ -9,11 +9,13 @@ public class FiltriBean {
     private LocalDate data;
     private Strumenti strumento;
     private Generi genere;
+    private double prezzo;
 
-    public FiltriBean(LocalDate data, Strumenti strumento, Generi genere) {
+    public FiltriBean(LocalDate data, Strumenti strumento, Generi genere, double prezzo) {
         this.data = data;
         this.strumento = strumento;
         this.genere = genere;
+        this.prezzo = prezzo;
     }
 
     public LocalDate getData() {
@@ -34,6 +36,14 @@ public class FiltriBean {
 
     public Generi getGenere() {
         return genere;
+    }
+
+    public double getPrezzo() {
+        return prezzo;
+    }
+
+    public void setPrezzo(double prezzo) {
+        this.prezzo = prezzo;
     }
 
     public void setGenere(Generi genere) {

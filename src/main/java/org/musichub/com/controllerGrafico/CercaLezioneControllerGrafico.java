@@ -3,11 +3,7 @@ package org.musichub.com.controllerGrafico;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DateCell;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.musichub.com.FxmlLoader;
@@ -40,6 +36,12 @@ public class CercaLezioneControllerGrafico {
     private VBox vboxLezioniDisponibili;
 
     @FXML
+    private Slider prezzo;
+
+    @FXML
+    private Label prezzoLabel;
+
+    @FXML
     public void initialize() {
         strumentoComboBox.getItems().setAll(Strumenti.values());
         genereComboBox.getItems().setAll(Generi.values());
@@ -53,6 +55,9 @@ public class CercaLezioneControllerGrafico {
                 }
             }
         });
+
+        prezzo.valueProperty().addListener((obs, vecchio, nuovo) ->
+                prezzoLabel.setText(String.valueOf(nuovo.intValue())));
     }
 
     @FXML
@@ -67,8 +72,9 @@ public class CercaLezioneControllerGrafico {
         LocalDate dataScelta = data.getValue();
         Strumenti strumentoScelto = strumentoComboBox.getValue();
         Generi genereScelto = genereComboBox.getValue();
+        double prezzoScelto = prezzo.getValue();
 
-        if (dataScelta == null || strumentoScelto == null || genereScelto == null) {
+        if (dataScelta == null || strumentoScelto == null || genereScelto == null || prezzoScelto == 0) {
             vboxLezioniDisponibili.getChildren().add(
                     new Label("Seleziona data, strumento e genere prima di cercare.")
             );
@@ -76,7 +82,7 @@ public class CercaLezioneControllerGrafico {
         }
 
         try {
-            FiltriBean filtri = new FiltriBean(dataScelta, strumentoScelto, genereScelto);
+            FiltriBean filtri = new FiltriBean(dataScelta, strumentoScelto, genereScelto, prezzoScelto);
             List<LezioneBean> lezioni = controller.getLezioni(filtri);
 
             if (lezioni == null || lezioni.isEmpty()) {

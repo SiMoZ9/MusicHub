@@ -8,6 +8,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface LezioniDAO {
-    List<Lezione> cercaLezione(LocalDate data, Strumenti strumento, Generi genere);
+    List<Lezione> cercaLezione(LocalDate data, Strumenti strumento, Generi genere, double prezzo);
     Lezione cercaLezionePerId(Integer lezioneId);
 }

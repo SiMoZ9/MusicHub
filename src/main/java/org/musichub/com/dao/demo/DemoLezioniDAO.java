@@ -61,7 +61,7 @@ public class DemoLezioniDAO implements LezioniDAO {
     }
 
     @Override
-    public List<Lezione> cercaLezione(LocalDate data, Strumenti strumento, Generi genere) {
+    public List<Lezione> cercaLezione(LocalDate data, Strumenti strumento, Generi genere, double prezzo) {
         List<Lezione> lezioniFiltrate = new ArrayList<>();
 
         if (data == null || strumento == null || genere == null) {
@@ -73,7 +73,8 @@ public class DemoLezioniDAO implements LezioniDAO {
                     && lezione.getData() != null
                     && lezione.getData().isEqual(data)
                     && lezione.getStrumento() == strumento
-                    && lezione.getGenere() == genere) {
+                    && lezione.getGenere() == genere
+                    && lezione.getCosto() >= prezzo) {
                 lezioniFiltrate.add(lezione);
             }
         }

@@ -27,7 +27,7 @@ public class DBLezioniDAO implements LezioniDAO {
                     "JOIN utenti u ON l.insegnante_id = u.id ";
 
     private static final String CERCA_LEZIONI_QUERY =
-            BASE_SELECT + "WHERE l.data = ? AND l.strumento = ? AND l.genere = ?";
+            BASE_SELECT + "WHERE l.data = ? AND l.strumento = ? AND l.genere = ? AND l.costo >= ?";
 
     private static final String CERCA_LEZIONE_PER_ID_QUERY =
             BASE_SELECT + "WHERE l.id = ?";
@@ -39,8 +39,9 @@ public class DBLezioniDAO implements LezioniDAO {
                     "ORDER BY orario ASC";
 
     @Override
-    public List<Lezione> cercaLezione(LocalDate data, Strumenti strumento, Generi genere) {
+    public List<Lezione> cercaLezione(LocalDate data, Strumenti strumento, Generi genere, double prezzo) {
         List<Lezione> lezioni = new ArrayList<>();
+
 
         if (data == null || strumento == null || genere == null) {
             return lezioni;
@@ -50,6 +51,7 @@ public class DBLezioniDAO implements LezioniDAO {
             ps.setObject(1, data);
             ps.setString(2, strumento.name());
             ps.setString(3, genere.name());
+            ps.setString(4, String.valueOf(prezzo));
 
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {

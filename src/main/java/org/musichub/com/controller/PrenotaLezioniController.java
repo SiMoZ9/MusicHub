@@ -33,7 +33,8 @@
             List<Lezione> lezioni = getLezioniDAO().cercaLezione(
                     filtriBean.getData(),
                     filtriBean.getStrumento(),
-                    filtriBean.getGenere()
+                    filtriBean.getGenere(),
+                    filtriBean.getPrezzo()
             );
             if (lezioni == null) {
                 return new ArrayList<>();
