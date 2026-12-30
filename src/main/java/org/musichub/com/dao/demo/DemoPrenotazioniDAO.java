@@ -8,8 +8,6 @@ import java.util.List;
 
 public class DemoPrenotazioniDAO implements PrenotazioniDAO {
 
-    @SuppressWarnings("java:S2696")
-
     private static final List<Prenotazione> prenotazioni = new ArrayList<>();
     private static int counterID = 1;
 
