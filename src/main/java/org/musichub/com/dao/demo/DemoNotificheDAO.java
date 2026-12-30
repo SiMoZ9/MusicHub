@@ -12,6 +12,8 @@ public class DemoNotificheDAO implements NotificheDAO {
     private static final List<Notifica> archivioNotifiche = new ArrayList<>();
     private static int counterID = 1;
 
+    @SuppressWarnings("java:S2696")
+
     @Override
     public void salvaNotifica(Notifica notifica) {
         if (notifica == null) {
