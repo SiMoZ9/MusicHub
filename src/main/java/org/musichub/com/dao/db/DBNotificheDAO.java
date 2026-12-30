@@ -103,27 +103,14 @@ public class DBNotificheDAO implements NotificheDAO {
         return notifiche;
     }
 
-    private Notifica costruisciNotifica(ResultSet rs) throws SQLException {
-        Utente destinatario = costruisciDestinatario(rs);
-        Notifica notifica = new Notifica(
-                destinatario,
-                rs.getString("messaggio"),
-                rs.getObject("data_notifica", LocalDate.class)
-        );
-        notifica.setNotificaID(rs.getInt("id"));
-        return notifica;
-    }
-
     private Utente costruisciDestinatario(ResultSet rs) throws SQLException {
         Integer id = rs.getInt("dest_id");
         String username = rs.getString("username");
-        String nome = rs.getString("nome");
-        String cognome = rs.getString("cognome");
         TipoUtente tipo = TipoUtente.valueOf(rs.getString("tipo"));
 
         return switch (tipo) {
             case STUDENTE -> new Studente(id, username);
-            case INSEGNANTE -> new Insegnante(id, username, nome, cognome);
+            case INSEGNANTE -> new Insegnante(id, username);
         };
     }
 
