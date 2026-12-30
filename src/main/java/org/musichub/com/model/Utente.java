@@ -83,4 +83,6 @@ public abstract class Utente {
 
 
     public abstract boolean miaPrenotazione(Prenotazione p);
+
+    public abstract boolean puoConfermare();
 }

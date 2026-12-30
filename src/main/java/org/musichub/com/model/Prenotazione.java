@@ -103,4 +103,9 @@ public class Prenotazione {
     public String getNomeInsegnante() {
         return lezione.getNomeInsegnante();
     }
+
+    public Integer getLezioneID() {
+        return lezione.getLezioneID();
+    }
+
 }

@@ -70,8 +70,22 @@ public class Studente extends Utente {
         return false;
     }
 
+    public boolean haGiaPrenotato(int lezioneID) {
+        for (Prenotazione p: getPrenotazioniEffettuate()) {
+            if (p.getLezioneID() == lezioneID) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public boolean miaPrenotazione(Prenotazione p) {
         return this.userID.equals(p.getStudente().getUserID());
+    }
+
+    @Override
+    public boolean puoConfermare() {
+        return false;
     }
 }

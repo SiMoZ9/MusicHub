@@ -45,7 +45,6 @@ public class CercaLezioneControllerGrafico {
     public void initialize() {
         strumentoComboBox.getItems().setAll(Strumenti.values());
         genereComboBox.getItems().setAll(Generi.values());
-
         data.setDayCellFactory(picker -> new DateCell() {
             @Override
             public void updateItem(LocalDate item, boolean empty) {

@@ -26,8 +26,8 @@ public class HomePageInsegnanteControllerGrafico {
 
     @FXML
     public void initialize() {
-        if (prenotazioniAttive.getChildren().isEmpty())
-            caricaPrenotazioniAttive();
+
+        caricaPrenotazioniAttive();
         if (notifiche != null) {
             notifiche.setOnShowing(event -> mostraNotifiche());
         }

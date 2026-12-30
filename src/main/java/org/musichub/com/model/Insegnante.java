@@ -20,7 +20,7 @@ public class Insegnante extends Utente {
         this(userID, userName, nome, cognome, passwordHash, new ArrayList<>());
     }
 
-    public Insegnante(Integer userID, String userName, String nome, String cognome) {
+    public Insegnante(Integer userID, String userName) {
         super(userID, userName);
     }
 
@@ -47,5 +47,10 @@ public class Insegnante extends Utente {
                 && p.getLezione().getInsegnante() != null
                 && this.userID != null
                 && this.userID.equals(p.getLezione().getInsegnante().getUserID());
+    }
+
+    @Override
+    public boolean puoConfermare() {
+        return true;
     }
 }

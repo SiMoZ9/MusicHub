@@ -39,8 +39,8 @@
             </Text>
             <DatePicker fx:id="data" layoutX="20.0" layoutY="97.0" prefHeight="26.0" prefWidth="105.0" promptText="Data" />
             <Button fx:id="prenotaLezione" layoutX="210.0" layoutY="141.0" mnemonicParsing="false" onAction="#cercaLezioni" prefHeight="26.0" prefWidth="181.0" style="-fx-background-color: #7d1b24;" text="Cerca lezione" textFill="WHITE" />
-            <ComboBox fx:id="strumentoComboBox" layoutX="158.0" layoutY="97.0" prefHeight="26.0" prefWidth="104.0" promptText="Strumento" style="-fx-background-color: #7d1b24;" />
-            <ComboBox fx:id="genereComboBox" layoutX="300.0" layoutY="97.0" prefHeight="26.0" prefWidth="102.0" promptText="Genere" style="-fx-background-color: #7d1b24;" />
+            <ComboBox fx:id="strumentoComboBox" layoutX="158.0" layoutY="97.0" prefHeight="26.0" prefWidth="104.0" promptText="Strumento" style="-fx-background-color: #7d1b24;" styleClass="combo-box" stylesheets="@../css/style.css" />
+            <ComboBox fx:id="genereComboBox" layoutX="300.0" layoutY="97.0" prefHeight="26.0" prefWidth="102.0" promptText="Genere" style="-fx-background-color: #7d1b24;" styleClass="combo-box" stylesheets="@../css/style.css" />
             <VBox fx:id="vboxLezioniDisponibili" layoutX="20.0" layoutY="191.0" prefHeight="132.0" prefWidth="560.0" />
             <Slider fx:id="prezzo" layoutX="428.0" layoutY="102.0" />
             <Label fx:id="prezzoLabel" layoutX="530.0" layoutY="81.0" />
